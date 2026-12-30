@@ -19,6 +19,28 @@ const sizes = [['single', 'Single scoop', 'Single'], ['double', 'Double scoop', 
 const rupees = (value) => (value === null || value === undefined ? 'Ask us' : `₹${value}`);
 const searchText = (item, group) => esc(`${item.name} ${item.description} ${item.badge ?? ''} ${item.tier ?? ''} ${group.title}`.toLowerCase());
 
+// Use the very same catalogue as the HTML. A missing family-pack price ("Ask
+// us") is deliberately absent from the offers, never advertised as zero.
+const seo = require('../src/site/seo.json');
+const menuUrl = new URL('/menu.html', seo.origin).href;
+const offer = (price, name) => ({'@type': 'Offer', name, price, priceCurrency: 'INR'});
+const menuSchema = {
+  '@context': 'https://schema.org', '@type': 'Menu', '@id': menuUrl + '#menu',
+  url: menuUrl, name: `${seo.name} menu`, inLanguage: 'en-IN',
+  hasMenuSection: menuChapters.map(chapter => ({
+    '@type': 'MenuSection', name: chapter.title, url: menuUrl + '#' + chapter.id,
+    hasMenuSection: chapter.groups.map(group => ({
+      '@type': 'MenuSection', name: group.title, url: menuUrl + '#' + group.id,
+      hasMenuItem: group.items.map(item => ({
+        '@type': 'MenuItem', name: item.name,
+        offers: item.sizes
+          ? sizes.filter(([key]) => Number.isFinite(item.sizes[key])).map(([key, label]) => offer(item.sizes[key], label))
+          : offer(item.price),
+      })),
+    })),
+  })),
+};
+
 // Chapter dressing: accent from the printed menu, a banner photo and a short marginal note.
 const chapterArt = {
   gelato: {accent: '#f0749d', note: 'indulge in happiness, scoop by scoop', mark: 'scoop-fruit',
@@ -131,7 +153,7 @@ const chapterBlock = (chapter, index) => {
   if (flavourGroups.length) {
     body += `
         <div class="flavour-boards" data-flavour-boards>
-          <div class="size-switch" role="group" aria-label="Gelato size" data-size-switch hidden>${sizes.map(([key, label]) => `<button type="button" data-size-option="${key}" aria-pressed="${key === 'single'}">${label}</button>`).join('')}</div>
+          <div class="size-switch" role="group" aria-label="Gelato size" data-size-switch hidden>${sizes.map(([key, label, short]) => `<button type="button" data-size-option="${key}" aria-label="${label}" aria-pressed="${key === 'single'}">${short}<span>${label.slice(short.length)}</span></button>`).join('')}</div>
           <div class="flavour-boards__grid">${flavourGroups.map(flavourBoard).join('')}
           </div>${coneGroup ? cones(coneGroup) : ''}
         </div>`;
@@ -204,7 +226,7 @@ const main = `<main id="main" class="carte">
     <section class="carte-hero" aria-labelledby="menu-title" data-ambient>
       <div class="carte-hero__inner container">
         <div class="carte-hero__copy">
-          <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">The menu</span></nav>
+          <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span aria-current="page">The menu</span></nav>
           <h1 id="menu-title">The <em class="glow-text">menu.</em></h1>
           <p class="carte-hero__lede">Every craving has its own chapter. Gelato, sourdough pizza, brews, waffles and savoury plates, all made for sharing.</p>
           <div class="carte-hero__actions">
@@ -256,7 +278,8 @@ const main = `<main id="main" class="carte">
         </div>
       </div>
     </section>
-  </main>`;
+  </main>
+  <script type="application/ld+json">${JSON.stringify(menuSchema).replace(/</g, '\\u003c')}</script>`;
 
 const template = fs.readFileSync(path.join(root, 'src/site/menu-page.html'), 'utf8');
 fs.writeFileSync(path.join(root, 'public/menu.html'), template.replace('<!-- MENU_CONTENT -->', main).replace(/[\t ]+$/gm, ''));

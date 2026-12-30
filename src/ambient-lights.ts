@@ -31,6 +31,9 @@ export const mountAmbientLights = (host: HTMLElement, reducedMotion: MediaQueryL
   let height = 0;
   let frame = 0;
   let visible = false;
+  let menuOpen = false;
+  let lastDraw = 0;
+  const interval = 1000 / 30;
   const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
@@ -53,10 +56,13 @@ export const mountAmbientLights = (host: HTMLElement, reducedMotion: MediaQueryL
     const nextHeight = canvas.clientHeight;
     if (!nextWidth || !nextHeight) return;
     const sameSize = nextWidth === width && nextHeight === height;
+    const pixelsX = Math.round(nextWidth * ratio);
+    const pixelsY = Math.round(nextHeight * ratio);
+    if (sameSize && canvas.width === pixelsX && canvas.height === pixelsY) return;
     width = nextWidth;
     height = nextHeight;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    canvas.width = pixelsX;
+    canvas.height = pixelsY;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     if (!sameSize || !lights.length) {
       const count = Math.min(90, Math.round((width * height) / 15000));
@@ -67,8 +73,8 @@ export const mountAmbientLights = (host: HTMLElement, reducedMotion: MediaQueryL
   const draw = (time: number) => {
     const seconds = time / 1000;
     context.clearRect(0, 0, width, height);
-    pointer.x += (pointer.targetX - pointer.x) * 0.05;
-    pointer.y += (pointer.targetY - pointer.y) * 0.05;
+    pointer.x += (pointer.targetX - pointer.x) * 0.1;
+    pointer.y += (pointer.targetY - pointer.y) * 0.1;
     const wrap = height + 24;
     for (const light of lights) {
       const twinkle = 0.55 + 0.45 * Math.sin(seconds * light.speed + light.phase);
@@ -91,14 +97,21 @@ export const mountAmbientLights = (host: HTMLElement, reducedMotion: MediaQueryL
   };
 
   const loop = (time: number) => {
-    draw(time);
+    // These points drift only a few pixels per second. Keep the speed tied to
+    // time, without repainting a full-screen canvas 60–120 times per second.
+    if (time - lastDraw >= interval - 0.5) {
+      lastDraw = time;
+      draw(time);
+    }
     frame = window.requestAnimationFrame(loop);
   };
 
+  const active = () => visible && !document.hidden && !menuOpen;
   const sync = () => {
     window.cancelAnimationFrame(frame);
     frame = 0;
-    if (!visible || document.hidden) return;
+    if (!active()) return;
+    resize();
     if (reducedMotion.matches) {
       draw(0);
       return;
@@ -106,19 +119,24 @@ export const mountAmbientLights = (host: HTMLElement, reducedMotion: MediaQueryL
     frame = window.requestAnimationFrame(loop);
   };
 
-  resize();
+  // Avoid allocating the full-resolution backing store for unseen sections.
   new ResizeObserver(() => {
+    if (!active()) return;
     resize();
-    if (!frame && visible) draw(0);
+    if (!frame) draw(0);
   }).observe(canvas);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();
   }).observe(host);
   document.addEventListener("visibilitychange", sync);
+  document.addEventListener("site-menu-toggle", (event) => {
+    menuOpen = (event as CustomEvent<{open: boolean}>).detail.open;
+    sync();
+  });
   reducedMotion.addEventListener?.("change", sync);
   window.addEventListener("pointermove", (event) => {
-    if (!finePointer.matches) return;
+    if (!finePointer.matches || !frame) return;
     pointer.targetX = event.clientX / window.innerWidth - 0.5;
     pointer.targetY = event.clientY / window.innerHeight - 0.5;
   }, { passive: true });

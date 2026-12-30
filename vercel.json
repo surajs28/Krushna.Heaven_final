@@ -3,6 +3,21 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "public",
+  "headers": [
+    {
+      "source": "/(site\\.css|site\\.js|menu-page\\.js)",
+      "has": [{ "type": "query", "key": "v", "value": "[a-f0-9]{12}" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/assets/video/:path*",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/assets/(.*)\\.(webp|jpg|jpeg|png|woff2)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    }
+  ],
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true }
   ]

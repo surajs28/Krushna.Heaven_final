@@ -31,6 +31,22 @@ test('Only client-supplied recommendations are displayed',()=>{
   assert.equal(items.find(i=>i.name==='Pasta Alfredo').badge,undefined);
   assert.equal(items.find(i=>i.name==='Pistachio Kulfi Sundae').badge,'Chef’s special');
 });
+test('Search engines receive exactly the listed prices and serving sizes, without the disputed offers', () => {
+  const html = fs.readFileSync('public/menu.html','utf8');
+  const menu = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+    .map(m => JSON.parse(m[1])).find(s => s['@type'] === 'Menu');
+  const sizes = {single:'Single scoop',double:'Double scoop',family:'Family pack',large:'Large pack'};
+  const expected = items.map(item => ({
+    '@type':'MenuItem', name:item.name,
+    offers: item.sizes
+      ? Object.entries(item.sizes).filter(([,price]) => price !== null).map(([key,price]) =>
+          ({'@type':'Offer', name:sizes[key], price, priceCurrency:'INR'}))
+      : {'@type':'Offer', price:item.price, priceCurrency:'INR'},
+  }));
+  const actual = menu.hasMenuSection.flatMap(chapter => chapter.hasMenuSection.flatMap(group => group.hasMenuItem));
+  assert.equal(actual.length, 188);
+  assert.deepEqual(actual, [...expected]);
+});
 test('The static page has unique anchors and all five carousel destinations',()=>{
   const html=fs.readFileSync('public/menu.html','utf8');
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);

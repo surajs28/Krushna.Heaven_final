@@ -3748,8 +3748,9 @@ html.menu-is-open .site-header .header-actions > :not([data-menu-trigger]) {
   align-items: center;
   gap: clamp(1.25rem, 4vw, 4rem);
   padding-block: clamp(1.5rem, 3vw, 2.75rem);
-  will-change: transform;
 }
+
+.gallery-reel__slider.is-in-view .gallery-reel__row { will-change: transform; }
 
 .gallery-reel__item {
   position: relative;
@@ -3774,6 +3775,19 @@ html.menu-is-open .site-header .header-actions > :not([data-menu-trigger]) {
   opacity: 1;
   filter: none;
   transform: none;
+}
+
+/* Keep the photo focus transition on the compositor on touch devices.
+   A single stationary shadow avoids repainting two large blurs per frame. */
+@media (hover: none), (pointer: coarse) {
+  .gallery-reel__item {
+    transition-property: transform, opacity;
+    filter: none;
+    opacity: 0.58;
+  }
+  .gallery-reel__item.is-center {
+    box-shadow: 0 1.75rem 3.5rem -1.5rem rgba(0, 0, 0, 0.6);
+  }
 }
 
 .gallery-reel__item img {
@@ -4180,8 +4194,6 @@ body.page-menu {
   border-radius: 999px;
   background: rgba(255, 248, 237, 0.05);
   scrollbar-width: none;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
 }
 
 .carte-nav__links::-webkit-scrollbar {
@@ -4925,8 +4937,37 @@ body.page-menu {
 
 .is-menu-searching .carte-banner,
 .is-menu-searching .carte-chapter__intro,
+.is-menu-searching .carte-chapter__note,
 .is-menu-searching .gelato-story {
   display: none;
+}
+
+/* Keep matches close to the input, especially above a phone keyboard. */
+.is-menu-searching .carte-chapter { padding-top: 1rem; }
+.is-menu-searching .carte-chapter__head { padding-bottom: .55rem; margin-bottom: .6rem; }
+.is-menu-searching .carte-chapter__head h2 { font-size: 1.6rem; }
+.is-menu-searching .carte-suite { margin-top: 1.1rem; }
+.is-menu-searching .carte-suite__title { margin-bottom: .6rem; }
+.is-menu-searching .size-switch { margin-bottom: .75rem; }
+.carte-search__status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 40rem) {
+  .is-menu-searching .carte-chapter { padding-top: .55rem; }
+  .is-menu-searching .carte-chapter__head { gap: .65rem; border-bottom: 0; padding-bottom: 0; }
+  .is-menu-searching .carte-chapter__head h2 { font-size: 1.35rem; }
+  .is-menu-searching .size-switch {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: .5rem;
+    padding: .15rem;
+  }
+  .is-menu-searching .size-switch button { padding-inline: .1rem; min-height: 2.75rem; }
+  .is-menu-searching .size-switch button span,
+  .is-menu-searching .carte-board__art,
+  .is-menu-searching .carte-group__art { display: none; }
+  .is-menu-searching .flavour-board { padding: .7rem .9rem; }
+  .is-menu-searching .flavour-board__head { margin-bottom: .2rem; }
+  .is-menu-searching .flavour-board__head h3 { font-size: 1.2rem; }
+  .is-menu-searching .flavour-tier th { padding-top: .15rem; }
 }
 
 /* ---------- Homepage: explore the menu, chapter by chapter ---------- */

@@ -6,6 +6,14 @@
 
 This section records the current result and takes precedence over earlier proposals and implementation history below. Implementation, content cleanup and SEO integration are complete. The user authorised publication, and the implementation is now pushed to GitHub and live on Vercel. Physical phone testing and owner confirmation of disputed details remain pending.
 
+### Local search and performance update
+
+- Keep Mr Gelato first. The five pages have distinct titles and descriptions for Wanowrie, Pune. Internal Home links point directly to the canonical directory. The café, menu and gallery use linked structured data. The sitemap lists the images actually shown on each page, including the nine gallery photos.
+- The menu build writes item names, sizes and INR prices from the same catalogue as the customer-facing menu. All 188 items are included. The six unconfirmed family-pack prices remain “Ask us” on screen and have no price offer in the search data. The existing hours still need owner confirmation against the Google listing.
+- The film waits for a visible hero and pauses behind the menu. The carousel batches drag updates, the reel updates the cards that change, and reviews measure text on layout changes. Ambient lights wait until visible and draw at most about 30 times per second. Active menu search uses a cached index and a shorter results layout to leave room for the phone keyboard.
+- Run `npm run build` before publishing and `node --test tests/*.test.cjs` to check the generated pages. The build versions the shared CSS and JavaScript from their final contents. Vercel caches versioned bundles and video for seven days, images and fonts for one day. HTML, PDFs, robots.txt and sitemap.xml retain normal revalidation. Use a new video URL if replacing footage.
+- The production origin stays in `src/site/seo.json`. If the café moves to a custom domain, update it and rebuild before submitting that domain's sitemap through its verified Search Console property.
+
 ### The business goal
 
 The client described gelato as approximately 70% of the business, with pizza, brews, waffles and savoury bites together making up the remaining 30%. We used that brief to give Mr Gelato the first introduction, early discovery section and primary story emphasis. The percentage is an internal design priority and is not a claim displayed to customers.

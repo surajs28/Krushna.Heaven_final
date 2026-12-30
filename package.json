@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "npm run typecheck && node build.cjs && tailwindcss -i src/site.css -o public/site.css --minify",
+    "build": "npm run typecheck && node build.cjs && tailwindcss -i src/site.css -o public/site.css --minify && node scripts/version-assets.cjs",
     "preview": "node preview-4190.cjs",
     "typecheck": "tsc --noEmit"
   },

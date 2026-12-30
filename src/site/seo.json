@@ -62,39 +62,39 @@
       "label": "Home",
       "type": "WebPage",
       "title": "Mr Gelato at Krushna's Heaven | Wanowrie, Pune",
-      "description": "Discover Mr Gelato at Krushna's Heaven in Wanowrie, Pune. Explore 45 gelato flavours, then stay for woodfire pizza, brews, waffles and savoury bites."
+      "description": "Try 45 Mr Gelato flavours at Krushna's Heaven in Wanowrie, Pune. Browse the gelato menu, see what's cooking in the café and plan your visit."
     },
     {
       "file": "menu.html",
       "path": "/menu.html",
       "label": "Menu",
       "type": "CollectionPage",
-      "title": "Gelato & Café Menu | Krushna's Heaven, Pune",
-      "description": "Browse 45 gelato flavours, serving sizes and prices at Krushna's Heaven, Wanowrie. Explore the full café menu and download the menu PDF."
+      "title": "Mr Gelato & Café Menu with Prices | Krushna's Heaven, Pune",
+      "description": "Compare scoop and pack prices for 45 Mr Gelato flavours in Wanowrie, Pune. Browse pizzas, coffee, waffles and savoury bites, or download the café menu."
     },
     {
       "file": "story.html",
       "path": "/story.html",
       "label": "Our story",
       "type": "AboutPage",
-      "title": "Mr Gelato & Our Story | Krushna's Heaven, Pune",
-      "description": "Meet Mr Gelato at Krushna's Heaven, Wanowrie. Discover the gelato counter, four flavour families and the café experience around them."
+      "title": "Our Story | Mr Gelato at Krushna's Heaven, Pune",
+      "description": "Step inside Krushna's Heaven in Wanowrie, Pune. Start at the Mr Gelato counter, meet the four flavour families and see what comes out of the kitchen."
     },
     {
       "file": "gallery.html",
       "path": "/gallery.html",
       "label": "Gallery",
-      "type": "CollectionPage",
-      "title": "Gelato & Café Gallery | Krushna's Heaven, Pune",
-      "description": "Explore gelato, the counter, sweet dishes and café seating at Krushna's Heaven in Wanowrie, Pune. Browse the gallery before your visit."
+      "type": "ImageGallery",
+      "title": "Mr Gelato & Café Photos | Krushna's Heaven, Pune",
+      "description": "See the Mr Gelato counter, sundaes, coffee and seating at Krushna's Heaven in Wanowrie, Pune. Take a look around the café before your visit."
     },
     {
       "file": "visit.html",
       "path": "/visit.html",
       "label": "Visit us",
       "type": "ContactPage",
-      "title": "Visit Mr Gelato at Krushna's Heaven | Pune",
-      "description": "Find Mr Gelato at Krushna's Heaven beside Krushna Pure Veg in Wanowrie, Pune 411040. View opening hours, phone numbers and directions."
+      "title": "Hours & Directions | Krushna's Heaven, Wanowrie, Pune",
+      "description": "Find Mr Gelato at Krushna's Heaven on Vitthal Rao Shivarkar Road, Wanowrie, Pune 411040. Check opening hours, call the café or get directions."
     }
   ]
 }

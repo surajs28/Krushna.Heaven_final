@@ -139,7 +139,7 @@ if (hero && heroVideo) {
     const nextPoster = mobileFilm.matches
       ? heroVideo.dataset.mobilePoster
       : heroVideo.dataset.desktopPoster;
-    if (nextPoster) heroVideo.poster = nextPoster;
+    if (nextPoster && heroVideo.getAttribute("poster") !== nextPoster) heroVideo.poster = nextPoster;
   };
   syncPoster();
   mobileFilm.addEventListener?.("change", syncPoster);
@@ -150,42 +150,34 @@ if (hero && heroVideo) {
   const preserveData = Boolean(
     connection?.saveData || connection?.effectiveType?.includes("2g"),
   );
-  let heroVisible = true;
+  // A visit to a lower section should not start downloading a film above it.
+  let heroVisible = false;
   let menuOpen = false;
-  let webmFallbackUsed = false;
-
-  const syncPlayback = async () => {
-    if (menuOpen || !heroVisible || document.hidden || reducedMotion.matches || preserveData || !heroVideo.getAttribute("src")) {
-      heroVideo.pause();
-      return;
-    }
-
-    try {
-      await heroVideo.play();
-    } catch {}
-  };
+  const supportsWebm = heroVideo.canPlayType('video/webm; codecs="vp9"') !== "";
+  let failedWebm: string | null = null;
 
   const sourceFor = (format: "webm" | "mp4") => {
     const screen = mobileFilm.matches ? "mobile" : "desktop";
     return heroVideo.dataset[`${screen}${format === "webm" ? "Webm" : "Mp4"}` as keyof DOMStringMap];
   };
 
-  const loadFilm = () => {
-    if (reducedMotion.matches || preserveData) return;
-    const supportsWebm = heroVideo.canPlayType('video/webm; codecs="vp9"') !== "";
-    const nextSource = sourceFor(supportsWebm ? "webm" : "mp4");
-    if (!nextSource || heroVideo.getAttribute("src") === nextSource) return;
+  const syncPlayback = () => {
+    if (menuOpen || !heroVisible || document.hidden || reducedMotion.matches || preserveData) {
+      if (!heroVideo.paused) heroVideo.pause();
+      return;
+    }
 
-    webmFallbackUsed = !supportsWebm;
-    hero.classList.remove("is-video-ready");
-    heroVideo.src = nextSource;
-    heroVideo.preload = "metadata";
-    heroVideo.load();
+    const webm = supportsWebm && sourceFor("webm");
+    const nextSource = webm && webm !== failedWebm ? webm : sourceFor("mp4");
+    if (!nextSource) return;
+    if (heroVideo.getAttribute("src") !== nextSource) {
+      hero.classList.remove("is-video-ready");
+      heroVideo.src = nextSource;
+      heroVideo.load();
+    }
+    // Calling play directly also starts playback on browsers that only preload metadata.
+    if (heroVideo.paused) void heroVideo.play().catch(() => undefined);
   };
-
-  heroVideo.addEventListener("loadeddata", () => {
-    void syncPlayback();
-  });
   // A decoded poster is not proof of playback (Android battery saver may reject play).
   heroVideo.addEventListener("playing", () => {
     const reveal = () => {
@@ -196,31 +188,27 @@ if (hero && heroVideo) {
   });
 
   heroVideo.addEventListener("error", () => {
-    if (!webmFallbackUsed) {
-      const mp4 = sourceFor("mp4");
-      if (mp4) {
-        webmFallbackUsed = true;
-        heroVideo.src = mp4;
-        heroVideo.load();
-        return;
-      }
-    }
     hero.classList.remove("is-video-ready");
+    const failedSource = heroVideo.getAttribute("src");
+    if (failedSource && failedSource === sourceFor("webm")) {
+      failedWebm = failedSource;
+      syncPlayback();
+    }
   });
   document.addEventListener("site-menu-toggle", (event) => {
     menuOpen = Boolean((event as CustomEvent<{ open: boolean }>).detail.open);
-    void syncPlayback();
+    syncPlayback();
   });
-  document.addEventListener("visibilitychange", () => void syncPlayback());
+  document.addEventListener("visibilitychange", syncPlayback);
   new IntersectionObserver(
     ([entry]) => {
-      heroVisible = entry.isIntersecting && entry.intersectionRatio > 0.08;
-      void syncPlayback();
+      heroVisible = entry.isIntersecting && entry.intersectionRatio >= 0.08;
+      syncPlayback();
     },
-    { threshold: [0, 0.08, 0.2] },
+    { threshold: 0.08 },
   ).observe(hero);
 
-  mobileFilm.addEventListener?.("change", loadFilm);
+  mobileFilm.addEventListener?.("change", syncPlayback);
   reducedMotion.addEventListener?.("change", () => {
     if (reducedMotion.matches) {
       heroVideo.pause();
@@ -229,9 +217,8 @@ if (hero && heroVideo) {
       hero.classList.remove("is-video-ready");
       return;
     }
-    loadFilm();
+    syncPlayback();
   });
-  loadFilm();
 }
 
 const heroMotion = gsap.matchMedia();
@@ -278,6 +265,9 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
   const dnaMotion = dnaSection.querySelector<HTMLButtonElement>("[data-dna-motion]");
   const dnaMotionLabel = dnaSection.querySelector<HTMLElement>("[data-dna-motion-label]");
   const dnaSteps = Array.from(dnaSection.querySelectorAll<HTMLButtonElement>("[data-dna-step]"));
+  const metaNodes = [dnaCount, dnaTitle, dnaCopy, dnaLink].filter(
+    (node): node is HTMLElement => Boolean(node),
+  );
   const dnaHeader = dnaSection.querySelector<HTMLElement>(".dna-experience__header");
   const dnaItems = dnaCards.map((card) => ({
     title: card.dataset.title ?? "",
@@ -296,11 +286,6 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
 
   const setupDna = () => {
     dnaStage.classList.remove("is-ready", "is-static", "is-moving", "is-dragging");
-    dnaCards.forEach((card) => {
-      card.removeAttribute("aria-current");
-      gsap.set(card, { clearProps: "transform,opacity,zIndex,visibility" });
-    });
-
     if (reducedMotion.matches) {
       dnaStage.classList.add("is-static");
       return () => dnaStage.classList.remove("is-static");
@@ -325,7 +310,7 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
     let manualUntil = 0;
     let dragging = false;
     let sectionVisible = false;
-    let menuOpen = false;
+    let menuOpen = root.classList.contains("menu-is-open");
     let autoTimer = 0;
     let scrollIdleTimer = 0;
     let scrolling = false;
@@ -333,11 +318,11 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
     let readingCopy = false;
     let automaticTransition = false;
     let resizeFrame = 0;
+    let dragFrame = 0;
     // Held laptop/desktop section: page scroll alone picks the card (set up below).
     let pinnedSteps = false;
     let scrollToCard: ((card: number) => void) | null = null;
     let follow: ReturnType<typeof gsap.quickTo> | null = null;
-    const layoutHeight = window.innerHeight;
     const cancelAuto = (interrupt = false) => {
       window.clearTimeout(autoTimer);
       autoTimer = 0;
@@ -418,9 +403,6 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
         else step.removeAttribute("aria-current");
       });
 
-      const metaNodes = [dnaCount, dnaTitle, dnaCopy, dnaLink].filter(
-        (node): node is HTMLElement => Boolean(node),
-      );
       metaTimeline?.kill();
       gsap.killTweensOf(metaNodes);
 
@@ -456,9 +438,11 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
         .add(syncVideos, "<");
     };
 
-    let sceneWidthPx = dnaStage.clientWidth;
+    const stepAngle = (Math.PI * 2) / total;
+    let sceneWidthPx = 0;
     const render = (animateMeta = true) => {
       const width = sceneWidthPx;
+      if (!width) return;
       // Scale the desktop scene as one unit so phones retain its depth and tilt.
       const sceneScale = Math.min(1, width / 900);
       const sceneWidth = width / sceneScale;
@@ -466,7 +450,6 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
       const depthRange = 510 * sceneScale;
       const verticalRange = 34 * sceneScale;
       const rotationRange = 18;
-      const stepAngle = (Math.PI * 2) / total;
 
       dnaCards.forEach((card, index) => {
         const angle = (index - state.position) * stepAngle;
@@ -476,18 +459,14 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
         const scale = 0.62 + 0.38 * depth;
         const opacity = 0.28 + 0.72 * Math.pow(depth, 0.8);
 
-        gsap.set(card, {
-          xPercent: -50,
-          yPercent: -50,
-          x: sine * radius,
-          y: (1 - depth) * verticalRange + sine * 10 * sceneScale,
-          z: (depth - 1) * depthRange,
-          rotateY: -sine * rotationRange,
-          rotateZ: -sine * 2.8,
-          scale,
-          opacity,
-          zIndex: Math.round(depth * 100) + 1,
-        });
+        // GSAP drives one position tween. Preserve its transform order without
+        // allocating a separate zero-duration tween for every card on every frame.
+        const x = sine * radius;
+        const y = (1 - depth) * verticalRange + sine * 10 * sceneScale;
+        const z = (depth - 1) * depthRange;
+        card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, ${z}px) rotateZ(${-sine * 2.8}deg) rotateY(${-sine * rotationRange}deg) scale(${scale})`;
+        card.style.opacity = String(opacity);
+        card.style.zIndex = String(Math.round(depth * 100) + 1);
       });
 
       updateActive(wrapIndex(Math.round(state.position)), animateMeta);
@@ -557,19 +536,24 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
         dnaStage.classList.remove("is-moving");
       },
       move: (deltaX) => {
+        if (!dragging) dnaStage.classList.add("is-dragging", "is-moving");
         dragging = true;
-        dnaStage.classList.add("is-dragging", "is-moving");
-        const sensitivity = Math.max(160, Math.min(285, dnaStage.clientWidth * 0.52));
+        const sensitivity = Math.max(160, Math.min(285, sceneWidthPx * 0.52));
         state.position = startPosition - deltaX / sensitivity;
         manualOffset = state.position - scrollPosition;
-        render(false);
+        if (!dragFrame) dragFrame = window.requestAnimationFrame(() => {
+          dragFrame = 0;
+          render(false);
+        });
       },
       end: ({deltaX, velocity, dragged, cancelled}) => {
+        window.cancelAnimationFrame(dragFrame);
+        dragFrame = 0;
         interacting = false;
         dragging = false;
         dnaStage.classList.remove("is-dragging", "is-moving");
         if (dragged) {
-          const target = dnaSwipeTarget(startPosition, state.position, deltaX, velocity, dnaStage.clientWidth, cancelled);
+          const target = dnaSwipeTarget(startPosition, state.position, deltaX, velocity, sceneWidthPx, cancelled);
           if (scrollToCard) scrollToCard(target);
           else animateTo(target, true, 0.42);
         } else scheduleAuto();
@@ -782,15 +766,15 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
       }
     }
     // Phone page scroll never overwrites the card selected by a horizontal swipe.
-    window.addEventListener("scroll", () => {
+    if (!scrollDriven) window.addEventListener("scroll", () => {
       if (sectionVisible) deferAutoAfterScroll();
     }, { passive: true, signal });
 
-    window.addEventListener("resize", () => {
-      sceneWidthPx = dnaStage.clientWidth;
-      render(false);
-      if (!dnaDesktop.matches || window.innerHeight === layoutHeight) return;
+    // Stage width is observed below. Only rebuild if we cross the pin threshold,
+    // not for every frame of a resize or when a phone's address bar slides away.
+    if (scrollDriven) window.addEventListener("resize", () => {
       window.cancelAnimationFrame(resizeFrame);
+      if (dnaShouldPin(true, window.innerHeight) === pinnedSteps) return;
       resizeFrame = window.requestAnimationFrame(() => {
         teardown();
         teardown = setupDna();
@@ -835,6 +819,7 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
       cancelAuto(true);
       window.clearTimeout(scrollIdleTimer);
       window.cancelAnimationFrame(resizeFrame);
+      window.cancelAnimationFrame(dragFrame);
       visibilityObserver.disconnect();
       sceneObserver.disconnect();
       scrollTrigger?.kill();
@@ -846,10 +831,16 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
       positionTween?.kill();
       metaTimeline?.kill();
       gsap.killTweensOf(state);
-      gsap.killTweensOf([dnaCount, dnaTitle, dnaCopy, dnaLink]);
+      gsap.killTweensOf(metaNodes);
+      gsap.set(metaNodes, { clearProps: "transform,opacity,visibility" });
       dnaItems.forEach((item) => item.video?.pause());
       dnaStage.classList.remove("is-ready", "is-moving", "is-dragging");
-      dnaCards.forEach((card) => gsap.set(card, { clearProps: "transform,opacity,zIndex,visibility" }));
+      dnaCards.forEach((card) => {
+        card.removeAttribute("aria-current");
+        card.style.transform = "";
+        card.style.opacity = "";
+        card.style.zIndex = "";
+      });
     };
   };
 
@@ -901,14 +892,19 @@ if (galleryGrid) {
     });
     // Let each column's final photo crop taller (up to 60%) so the grid ends on one line.
     const bottom = Math.max(...heights);
-    lastInColumn.forEach((figure, column) => {
+    const fills = lastInColumn.map((figure, column) => {
       const photo = figure?.querySelector<HTMLElement>(".gallery-journal__photo");
       if (!photo) return;
-      const extra = Math.min(bottom - heights[column], photo.offsetHeight * 0.6);
+      const height = photo.offsetHeight;
+      const extra = Math.min(bottom - heights[column], height * 0.6);
       if (extra < 1) return;
-      photo.style.height = `${photo.offsetHeight + extra}px`;
-      photo.classList.add("is-filled");
       heights[column] += extra;
+      return { photo, height: height + extra };
+    });
+    fills.forEach((fill) => {
+      if (!fill) return;
+      fill.photo.style.height = `${fill.height}px`;
+      fill.photo.classList.add("is-filled");
     });
     placements.forEach(({ figure, left, top, column }) => {
       figure.style.setProperty("--gallery-delay", `${column * 80}ms`);
@@ -927,8 +923,16 @@ if (galleryGrid) {
   new ResizeObserver(() => {
     if (galleryGrid.clientWidth !== lastWidth) scheduleLayout();
   }).observe(galleryGrid);
-  void document.fonts.ready.then(scheduleLayout);
-  images.forEach((image) => image.addEventListener("load", scheduleLayout, { once: true }));
+  twoColumns.addEventListener?.("change", scheduleLayout);
+  // Width and height are already reserved in the HTML. Only re-pack the grid
+  // after a lazy image loads if its actual aspect ratio changes the tile size.
+  images.forEach((image) => image.addEventListener("load", () => {
+    const width = Number(image.getAttribute("width"));
+    const height = Number(image.getAttribute("height"));
+    if (!width || !height || Math.abs(image.naturalHeight - image.naturalWidth * height / width) > 1) {
+      scheduleLayout();
+    }
+  }, { once: true }));
 
   // Tiles rise into place once 16% is in view; each photo then fades in as it finishes loading,
   // so a slow photo never hides its tile or control.
@@ -1179,31 +1183,29 @@ document.querySelectorAll<HTMLElement>("[data-reviews]").forEach((section) => {
   const next = section.querySelector<HTMLButtonElement>("[data-reviews-next]");
   if (!track || !controls || !prev || !next) return;
   // Long reviews fold to eight lines behind "Read more"; short ones never show the button.
-  const cards = Array.from(track.querySelectorAll<HTMLElement>(".review-card"));
-  const fold = () => {
-    cards.forEach((card) => {
-      const quote = card.querySelector<HTMLElement>("blockquote");
-      const more = card.querySelector<HTMLButtonElement>(".review-card__more");
-      if (!quote || !more || card.classList.contains("is-open")) return;
-      card.classList.add("is-clamped");
-      const overflows = quote.scrollHeight > quote.clientHeight + 2;
-      card.classList.toggle("is-clamped", overflows);
-      more.hidden = !overflows;
-    });
-  };
-  cards.forEach((card) => {
+  const cards = Array.from(track.querySelectorAll<HTMLElement>(".review-card")).flatMap((card) => {
+    const quote = card.querySelector<HTMLElement>("blockquote");
     const more = card.querySelector<HTMLButtonElement>(".review-card__more");
-    more?.addEventListener("click", () => {
+    if (!quote || !more) return [];
+    more.addEventListener("click", () => {
       const open = card.classList.toggle("is-open");
       more.setAttribute("aria-expanded", String(open));
       more.textContent = open ? "Show less" : "Read more";
+      if (!open) sync();
     });
+    return [{ card, quote, more }];
   });
-  let frame = 0;
+  // Scroll position never changes line breaks. Clamp once per layout, grouping
+  // writes and reads so all six cards share a single measurement pass.
   const sync = () => {
-    frame = 0;
-    fold();
+    const closed = cards.filter(({ card }) => !card.classList.contains("is-open"));
+    closed.forEach(({ card }) => card.classList.add("is-clamped"));
+    const overflow = closed.map(({ quote }) => quote.scrollHeight > quote.clientHeight + 2);
     const max = track.scrollWidth - track.clientWidth - 2;
+    closed.forEach(({ card, more }, index) => {
+      card.classList.toggle("is-clamped", overflow[index]);
+      more.hidden = !overflow[index];
+    });
     controls.hidden = max <= 0;
   };
   const SET_TIME = 9000;
@@ -1233,6 +1235,7 @@ document.querySelectorAll<HTMLElement>("[data-reviews]").forEach((section) => {
   const wait = () => {
     window.clearTimeout(timer);
     if (!onScreen || document.hidden || reducedMotion.matches) return;
+    if (root.classList.contains("menu-is-open")) return;
     timer = window.setTimeout(() => {
       if (!reading()) go(1);
       wait();
@@ -1245,16 +1248,22 @@ document.querySelectorAll<HTMLElement>("[data-reviews]").forEach((section) => {
   track.addEventListener("touchstart", () => { touching = true; }, { passive: true });
   ["touchend", "touchcancel"].forEach((type) => track.addEventListener(type, () => { touching = false; wait(); }, { passive: true }));
   document.addEventListener("visibilitychange", wait);
+  document.addEventListener("site-menu-toggle", wait);
   reducedMotion.addEventListener?.("change", wait);
   new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
     wait();
   }, { threshold: 0.4 }).observe(track);
-  track.addEventListener("scroll", () => {
-    if (!frame) frame = window.requestAnimationFrame(sync);
-  }, { passive: true });
-  new ResizeObserver(sync).observe(track);
-  sync();
+  // A breakpoint may change the number of columns even in a fixed-width container.
+  const widths = new Map<Element, number>();
+  const reviewResize = new ResizeObserver((entries) => {
+    if (!entries.some((entry) => widths.get(entry.target) !== entry.contentRect.width)) return;
+    entries.forEach((entry) => widths.set(entry.target, entry.contentRect.width));
+    sync();
+  });
+  reviewResize.observe(track);
+  if (cards.length) reviewResize.observe(cards[0].card);
+  void document.fonts.ready.then(sync);
 });
 
 // Section copy rises 34px and fades in once 16% of it is on screen.

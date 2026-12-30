@@ -75,12 +75,53 @@ test('Page types, breadcrumbs and menu schema reference real pages and section a
       assert.match(page.html, /aria-label="Breadcrumb"/);
     }
     if (page.file === 'menu.html') {
-      const menu = graph.find((node) => node['@type'] === 'Menu');
+      // Item-level data lives after the visible menu, outside the critical head.
+      const menu = schema(page.html).find((node) => node['@type'] === 'Menu');
+      const collection = graph.find((node) => node['@type'] === page.type);
+      assert.equal(collection.mainEntity['@id'], menu['@id']);
+      assert.equal(schema(page.html)[0].hasMenu['@id'], menu['@id']);
       assert.equal(menu.hasMenuSection.length, 5);
-      for (const section of menu.hasMenuSection) assert.ok(page.html.includes(`id="${new URL(section.url).hash.slice(1)}"`));
+      for (const section of menu.hasMenuSection.flatMap(s => [s, ...s.hasMenuSection])) {
+        assert.ok(page.html.includes(`id="${new URL(section.url).hash.slice(1)}"`), section.url);
+      }
       assert.match(page.html, /Ask us/);
     }
   }
+});
+
+test('Gallery schema and image sitemap follow visible photography and avoid duplicate URLs per page', () => {
+  const sitemap = read('public/sitemap.xml');
+  assert.match(sitemap, /xmlns:image="http:\/\/www.google.com\/schemas\/sitemap-image\/1.1"/);
+  const entries = [...sitemap.matchAll(/<url>([\s\S]+?)<\/url>/g)];
+  assert.equal(entries.length, pages.length);
+  pages.forEach((page, i) => {
+    const urls = [...entries[i][1].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(m => m[1]);
+    assert.ok(urls.length);
+    assert.equal(new Set(urls).size, urls.length);
+    for (const image of urls) {
+      assert.equal(new URL(image).origin, config.origin);
+      const file = new URL(image).pathname.slice(1);
+      assert.ok(page.html.includes(`src="${file}"`) && fs.existsSync(path.join(root, 'public', file)), file);
+      assert.doesNotMatch(file, /-atlas|logo-|responsive\/|panna-cotta|brownie/);
+    }
+    if (page.file === 'gallery.html') {
+      const gallery = schema(page.html)[1]['@graph'].find(node => node['@type'] === 'ImageGallery');
+      assert.equal(gallery.image.length, 9);
+      assert.deepEqual(gallery.image.map(image => image.contentUrl), urls);
+      assert.ok(gallery.image.every(image => image.caption && image.height > 0 && image.width > 0));
+    }
+  });
+});
+
+test('All pages link straight home and load a consistent version of the critical assets', () => {
+  for (const {html} of pages) {
+    assert.ok(html.includes('href="./"'));
+    assert.doesNotMatch(html, /href="index\.html"/);
+    assert.match(html, /rel="preload" href="assets\/krushna\/fraunces\.woff2"/);
+    assert.match(html, /site\.css\?v=[a-f0-9]{12}"/);
+    assert.match(html, /site\.js\?v=[a-f0-9]{12}"/);
+  }
+  assert.match(read('public/menu.html'), /menu-page\.js\?v=[a-f0-9]{12}"/);
 });
 
 test('Sitemap and crawler instructions agree with canonicals, without speculative modification dates', () => {

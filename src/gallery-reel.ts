@@ -38,18 +38,28 @@ export const mountGalleryReel = (slider: HTMLElement, reducedMotion: MediaQueryL
   let focused = false;
   let visible = false;
   let dragging = false;
+  let menuOpen = false;
+  let paintedIndex = -1;
 
   const offsetFor = (i: number) => slider.clientWidth / 2 - (items[i].offsetLeft + items[i].offsetWidth / 2);
 
   const paint = (animate: boolean) => {
     const duration = animate && !reducedMotion.matches ? "0.8s" : "0s";
+    const offset = offsetFor(index);
     row.style.transition = `transform ${duration} ${EASE}`;
-    row.style.transform = `translate3d(${offsetFor(index)}px, 0, 0)`;
-    items.forEach((item, i) => {
+    row.style.transform = `translate3d(${offset}px, 0, 0)`;
+    if (paintedIndex === index) return;
+    // Only the photos between the old and new centre change tilt. During a
+    // normal step this touches two cards rather than all three sets of nine.
+    const from = paintedIndex < 0 ? 0 : Math.min(index, paintedIndex);
+    const to = paintedIndex < 0 ? items.length - 1 : Math.max(index, paintedIndex);
+    for (let i = from; i <= to; i++) {
+      const item = items[i];
       const distance = i - index;
       item.classList.toggle("is-center", distance === 0);
       item.style.setProperty("--reel-tilt", distance === 0 ? "0deg" : distance > 0 ? "6deg" : "-6deg");
-    });
+    }
+    paintedIndex = index;
   };
 
   const goTo = (next: number, animate = true) => {
@@ -66,11 +76,12 @@ export const mountGalleryReel = (slider: HTMLElement, reducedMotion: MediaQueryL
   };
 
   const canPlay = () => !userPaused && !hovering && !focused && visible && !dragging &&
-    !document.hidden && !reducedMotion.matches;
+    !menuOpen && !document.hidden && !reducedMotion.matches;
 
   const sync = () => {
     window.clearInterval(timer);
     timer = 0;
+    slider.classList.toggle("is-in-view", visible && !document.hidden && !menuOpen && !reducedMotion.matches);
     if (canPlay()) timer = window.setInterval(() => goTo(index + 1), STEP_MS);
     if (toggle) toggle.hidden = reducedMotion.matches;
   };
@@ -148,10 +159,14 @@ export const mountGalleryReel = (slider: HTMLElement, reducedMotion: MediaQueryL
   });
 
   new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+    visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
     sync();
   }, { threshold: 0.2 }).observe(slider);
   document.addEventListener("visibilitychange", sync);
+  document.addEventListener("site-menu-toggle", (event) => {
+    menuOpen = (event as CustomEvent<{ open: boolean }>).detail.open;
+    sync();
+  });
   reducedMotion.addEventListener?.("change", () => {
     paint(false);
     sync();
