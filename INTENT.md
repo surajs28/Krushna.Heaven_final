@@ -63,6 +63,10 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 - Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
 - Scoop images remain illustrative and are small (about 400 px). One real, dark, side-lit photograph per family is wanted, Fruit fresh first because its current image shows chocolate scoops.
 
+### Visit map: no empty box while it opens — 30 December 2026 (local, awaiting approval)
+
+- Google's map is third-party and can be slow. The page now connects to it early, asks for it with the page, and shows "Opening the map…" until it arrives. Our address bar sits below the map so it no longer hides Google's logo and controls.
+
 ### Allergy line on the menu — 30 December 2026 (approved and published)
 
 - One line under the menu page's opening buttons asks guests to tell the team about allergies before ordering. It names no allergens, because the client has not supplied an allergen list.

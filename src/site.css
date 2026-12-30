@@ -6888,3 +6888,11 @@ body.page-visit {
 /* Allergy line, on the first screen of the menu. */
 .carte-hero__allergy { width: fit-content; margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(239, 194, 138, 0.35); color: rgba(255, 248, 237, 0.86); font-size: 1rem; line-height: 1.5; }
 .carte-hero__allergy strong { color: #efc28a; }
+
+/* Visit map: a note shows until Google's map arrives, and our bar sits under the map, not over Google's controls. */
+.visit-map { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.visit-map iframe, .visit-map__wait { position: relative; grid-area: 1 / 1; }
+.visit-map__wait { display: grid; place-content: center; justify-items: center; gap: 0.7rem; margin: 0; color: rgba(255, 248, 237, 0.78); }
+.visit-map__wait svg { width: 1.8rem; height: 1.8rem; color: #efc28a; }
+.visit-map figcaption { position: static; grid-row: 2; padding: 0.95rem 1.3rem; border-radius: 0; background: #2b111a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (max-width: 56.25rem) { .visit-map { min-height: 27.5rem; } }
