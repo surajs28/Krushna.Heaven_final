@@ -50,8 +50,8 @@ function render(data) {
           <div class="reviews__actions reveal d3">
             <a class="button button--ghost" href="${esc(data.reviewsUrl)}" target="_blank" rel="noopener">Read reviews on ${esc(data.source)} <i data-lucide="arrow-right"></i></a>
             <div class="reviews__controls" data-reviews-controls hidden>
-              <button class="reviews__control" type="button" data-reviews-prev aria-label="Previous review"><i data-lucide="arrow-left"></i></button>
-              <button class="reviews__control" type="button" data-reviews-next aria-label="Next review"><i data-lucide="arrow-right"></i></button>
+              <button class="reviews__control" type="button" data-reviews-prev aria-label="Previous reviews"><i data-lucide="arrow-left"></i></button>
+              <button class="reviews__control" type="button" data-reviews-next aria-label="Next reviews"><i data-lucide="arrow-right"></i></button>
             </div>
           </div>
         </header>

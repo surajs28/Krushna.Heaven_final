@@ -49,3 +49,9 @@ test('Read reviews on Google opens the Reviews tab, not the listing overview', (
     assert.match(link[1], /0x9e6b4efbc4673daa.*!9m1!1b1$/);
   }
 });
+
+test('Reviews change by themselves, but wait for readers and respect reduced motion', () => {
+  const source = read('src/site.ts');
+  assert.match(source, /if \(!onScreen \|\| document\.hidden \|\| reducedMotion\.matches\) return;/);
+  assert.match(source, /if \(!reading\(\)\) go\(1\);/);
+});

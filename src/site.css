@@ -6847,3 +6847,18 @@ body.page-visit {
   .roof-card h3 { grid-row: auto; }
 }
 .visit-row { min-height: 0; padding-left: 0; }
+
+/* Guest reviews, 30 December 2026: heading on top so a full set fits: 1 on phones, 2 on tablets, 3 on laptops,
+   4 on large screens. The set changes by itself (src/site.ts). */
+.reviews__inner { grid-template-columns: minmax(0, 1fr); gap: clamp(1.8rem, 3vw, 2.6rem); }
+.reviews__track { transition: opacity 0.3s ease; }
+.reviews__track.is-turning { opacity: 0; }
+@media (min-width: 64rem) {
+  .reviews__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 3rem; }
+  .reviews__head > * { grid-column: 1; }
+  .reviews__intro { max-width: 44rem; margin-bottom: 0; }
+  .reviews__actions { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .reviews__track { --cards: 3; }
+}
+@media (min-width: 96rem) { .reviews__track { --cards: 4; } }
+@media (max-width: 39.99rem) { .reviews__track { grid-auto-columns: 100%; } }

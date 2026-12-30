@@ -1169,18 +1169,15 @@ if (counters.length && "IntersectionObserver" in window && !reducedMotion.matche
   });
 }
 
-// Guest reviews: arrows step one card; touch, trackpads and keys scroll the row natively.
+// Guest reviews: a full set shows at once and changes by itself every nine seconds. It waits while someone is
+// reading (pointer, keyboard focus, an opened review), off screen, and always with reduced motion.
+// Arrows move one set; touch, trackpads and keys scroll the row natively.
 document.querySelectorAll<HTMLElement>("[data-reviews]").forEach((section) => {
   const track = section.querySelector<HTMLElement>("[data-reviews-track]");
   const controls = section.querySelector<HTMLElement>("[data-reviews-controls]");
   const prev = section.querySelector<HTMLButtonElement>("[data-reviews-prev]");
   const next = section.querySelector<HTMLButtonElement>("[data-reviews-next]");
   if (!track || !controls || !prev || !next) return;
-  const step = () => {
-    const card = track.querySelector<HTMLElement>(".review-card");
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    return card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
-  };
   // Long reviews fold to eight lines behind "Read more"; short ones never show the button.
   const cards = Array.from(track.querySelectorAll<HTMLElement>(".review-card"));
   const fold = () => {
@@ -1208,14 +1205,51 @@ document.querySelectorAll<HTMLElement>("[data-reviews]").forEach((section) => {
     fold();
     const max = track.scrollWidth - track.clientWidth - 2;
     controls.hidden = max <= 0;
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= max;
   };
+  const SET_TIME = 9000;
+  let timer = 0;
+  let onScreen = false;
+  let hovering = false;
+  let touching = false;
   const go = (direction: number) => {
-    track.scrollBy({ left: direction * step(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+    const max = track.scrollWidth - track.clientWidth;
+    if (max <= 2) return;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const past = direction > 0 ? track.scrollLeft >= max - 2 : track.scrollLeft <= 2;
+    if (!past) {
+      track.scrollBy({ left: direction * (track.clientWidth + gap), behavior: reducedMotion.matches ? "auto" : "smooth" });
+      return;
+    }
+    // Round to the other end: a quick fade instead of rushing back through every card.
+    const left = direction > 0 ? 0 : max;
+    if (reducedMotion.matches) { track.scrollTo({ left, behavior: "auto" }); return; }
+    track.classList.add("is-turning");
+    window.setTimeout(() => {
+      track.scrollTo({ left, behavior: "instant" as ScrollBehavior });
+      track.classList.remove("is-turning");
+    }, 320);
   };
-  prev.addEventListener("click", () => go(-1));
-  next.addEventListener("click", () => go(1));
+  const reading = () => hovering || touching || !!section.querySelector(":focus-visible") || !!track.querySelector(".is-open");
+  const wait = () => {
+    window.clearTimeout(timer);
+    if (!onScreen || document.hidden || reducedMotion.matches) return;
+    timer = window.setTimeout(() => {
+      if (!reading()) go(1);
+      wait();
+    }, SET_TIME);
+  };
+  prev.addEventListener("click", () => { go(-1); wait(); });
+  next.addEventListener("click", () => { go(1); wait(); });
+  track.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") hovering = true; });
+  track.addEventListener("pointerleave", () => { hovering = false; wait(); });
+  track.addEventListener("touchstart", () => { touching = true; }, { passive: true });
+  ["touchend", "touchcancel"].forEach((type) => track.addEventListener(type, () => { touching = false; wait(); }, { passive: true }));
+  document.addEventListener("visibilitychange", wait);
+  reducedMotion.addEventListener?.("change", wait);
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    wait();
+  }, { threshold: 0.4 }).observe(track);
   track.addEventListener("scroll", () => {
     if (!frame) frame = window.requestAnimationFrame(sync);
   }, { passive: true });
