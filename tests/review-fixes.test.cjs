@@ -55,3 +55,7 @@ test('Reviews change by themselves, but wait for readers and respect reduced mot
   assert.match(source, /if \(!onScreen \|\| document\.hidden \|\| reducedMotion\.matches\) return;/);
   assert.match(source, /if \(!reading\(\)\) go\(1\);/);
 });
+
+test('Review arrows show only to people who have turned animations off', () => {
+  assert.match(read('public/site.css'), /@media \(prefers-reduced-motion:\s*no-preference\)\{\.reviews__controls\{display:none\}\}/);
+});

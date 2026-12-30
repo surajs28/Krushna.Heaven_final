@@ -66,7 +66,7 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 ### Reviews change by themselves — 30 December 2026 (approved and published)
 
 - The heading sits above the cards so a full set fits: 4 on large screens, 3 on laptops, 2 on tablets, 1 on phones.
-- The set changes every nine seconds. It waits while the pointer is on a card, a review is opened with "Read more", or the keyboard is in the section, and never moves with reduced motion. The arrows stay and loop round.
+- The set changes every nine seconds. It waits while the pointer is on a card, a review is opened with "Read more", or the keyboard is in the section, and never moves with reduced motion. The arrows were removed at the user's request; they show only with reduced motion, where the reviews do not change by themselves.
 - There are six reviews, so on large screens two of the four repeat in the second set. Eight would fill two sets.
 
 ### Reviews button goes to the reviews — 30 December 2026
@@ -134,7 +134,7 @@ The preserved local preview is `../Krushna.Heaven_local-preview/`, served at `ht
 
 SEO configuration is `../Krushna.Heaven_local-preview/src/site/seo.json`; generation is handled by `scripts/build-seo.cjs` during the build. The canonical origin is configured as `https://krushna-heaven-final.vercel.app`. The Vercel configuration builds static output and redirects /index.html to the root. This configuration is now deployed.
 
-The build and all 60 tests pass (38 at the earlier release, plus twenty-two added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
+The build and all 61 tests pass (38 at the earlier release, plus twenty-three added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
 
 ### What remains
 

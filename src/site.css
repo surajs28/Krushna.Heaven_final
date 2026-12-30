@@ -6862,3 +6862,5 @@ body.page-visit {
 }
 @media (min-width: 96rem) { .reviews__track { --cards: 4; } }
 @media (max-width: 39.99rem) { .reviews__track { grid-auto-columns: 100%; } }
+/* The reviews change by themselves, so the arrows only show to people who have turned animations off. */
+@media (prefers-reduced-motion: no-preference) { .reviews__controls { display: none; } }
