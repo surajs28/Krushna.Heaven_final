@@ -43,7 +43,7 @@ const panels = families.map((family, i) => {
             <div class="flavour-room__copy">
               <h3>${escape(words[0])}<br />${escape(words.slice(1).join(' '))}</h3>
               <p>${descriptions[i]}</p>
-              <a class="button" href="menu.html#${family.id}">See all ${family.items.length} flavours</a>
+              <a class="button" href="menu.html#${family.id}" data-room-link="${tones[i]}">See all ${family.items.length} flavours</a>
             </div>
             <div class="flavour-room__scoop" aria-hidden="true"><img src="assets/krushna/menu/${art[i]}.webp" alt="" width="420" height="400" loading="lazy" decoding="async" /></div>
             <ul class="flavour-room__names" aria-label="Flavours to try in ${escape(family.title)}">${flavourList(family, i)}</ul>

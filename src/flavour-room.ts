@@ -23,6 +23,14 @@ export const mountFlavourRoom = (section: HTMLElement) => {
   section.classList.add("is-ready");
   stops.forEach((stop, index) => stop.addEventListener("click", () => show(index)));
 
+  // The menu opens in the colour of the room the visitor came from (read once in menu-page.html).
+  section.querySelectorAll<HTMLAnchorElement>("[data-room-link]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      try { sessionStorage.setItem("kh-room-glow", `${link.dataset.roomLink}|${Date.now()}`); } catch { /* Storage unavailable: no glow. */ }
+    });
+  });
+
   // The cart rolls in from the left once, when the line is first seen.
   const arrive = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;

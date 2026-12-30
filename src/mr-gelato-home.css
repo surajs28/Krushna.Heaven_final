@@ -387,6 +387,9 @@ body.page-home--gelato .home-menu-trigger > .menu-lines { display: inline-block;
   .flavour-room.is-ready .flavour-room__copy > * { opacity: 0; transition: opacity .45s ease; }
   .flavour-room.is-ready .is-on .flavour-room__copy > * { opacity: 1; transition-delay: .15s; }
 }
+/* The menu briefly keeps the room's colour when a visitor arrives from it. */
+.room-glow { position: fixed; inset: 0; z-index: 900; opacity: 1; pointer-events: none; }
+.room-glow.is-clearing { opacity: 0; transition: opacity 1.5s cubic-bezier(.4, 0, .2, 1); }
 /* No script: families stack as ordinary blocks. */
 .flavour-room:not(.is-ready) .flavour-room__panel + .flavour-room__panel { margin-top: 4rem; }
 @media (prefers-reduced-motion: reduce) {
