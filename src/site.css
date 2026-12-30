@@ -3871,10 +3871,23 @@ html.menu-is-open .site-header .header-actions > :not([data-menu-trigger]) {
 }
 
 /* Display type that echoes the printed menu's soft, playful serif. */
-.carte h1,
+/* Menu page headings use the font's sharp cut, not the rounded one:
+   finest in the title, sturdier as the headings get smaller. */
+.carte h1 {
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+}
+
 .carte-chapter__head h2,
-.flavour-board__head h3,
-.gelato-story__lead h2,
+.gelato-story__lead h2 {
+  font-variation-settings: "opsz" 100, "SOFT" 0, "WONK" 0;
+}
+
+.flavour-board__head h3 {
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+}
+
+.carte .glow-text { padding-right: 0; }
+
 .menu-explore__head h2,
 .dish-stories__head h2 {
   font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
@@ -3897,9 +3910,9 @@ body.page-menu {
 /* ---------- Hero ---------- */
 .carte-hero {
   position: relative;
-  padding: 8.5rem 0 clamp(2.5rem, 5vw, 4rem);
+  padding: 8.5rem 0 clamp(1.75rem, 4.5vh, 3.25rem);
   overflow: clip;
-  background: radial-gradient(46rem 40rem at 76% 25rem, rgba(150, 44, 66, 0.4), transparent 72%), var(--night);
+  background: radial-gradient(36rem 20rem at 76% 23rem, rgba(140, 32, 68, 0.32), transparent 76%), var(--night);
   isolation: isolate;
 }
 
@@ -3916,15 +3929,16 @@ body.page-menu {
 }
 
 .carte-hero h1 {
-  margin: 1rem 0 1.3rem;
-  font-size: clamp(4rem, 9vw, 8.6rem);
-  font-weight: 520;
-  letter-spacing: -0.05em;
-  line-height: 0.86;
+  margin: 0 0 1.7rem;
+  font-size: clamp(4.4rem, 10vw, 10rem);
+  font-weight: 380;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  word-spacing: 0.05em;
 }
 
 .carte-hero__lede {
-  max-width: 34rem;
+  max-width: 29rem;
   margin: 0;
   color: rgba(255, 248, 237, 0.8);
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
@@ -3937,7 +3951,7 @@ body.page-menu {
   gap: 0.8rem;
   align-items: center;
   column-gap: 2rem;
-  margin-top: 2rem;
+  margin-top: 2.3rem;
 }
 
 .carte-hero__download {
@@ -3965,14 +3979,13 @@ body.page-menu {
   font-weight: 500;
 }
 
-/* Quieter lights behind the words and the cup. */
-.carte-hero > .ambient-lights { opacity: 0.55; }
-
 /* The arch from the printed menu's cover, holding the branded gelato cup. */
 .carte-hero__art {
   position: relative;
   justify-self: center;
+  /* Sized to the window, so the cup and the chapter line share the first screen. */
   width: min(100%, 22rem);
+  width: min(100%, clamp(15rem, (100svh - 15.25rem) * 0.667, 24rem));
   aspect-ratio: 2 / 3;
 }
 
@@ -3991,6 +4004,14 @@ body.page-menu {
   object-fit: cover;
   object-position: center 40%;
   animation: carte-settle 1.8s var(--ease-gallery) both;
+}
+
+/* The light falls on the gelato; the busy top and table settle into the page. */
+.carte-hero__arch::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26, 10, 16, 0.42), transparent 36%), linear-gradient(0deg, rgba(26, 10, 16, 0.66), transparent 32%);
+  content: "";
 }
 
 /* One fine gold line, the same distance from the picture on every side. */
@@ -4013,118 +4034,24 @@ body.page-menu {
   to { clip-path: inset(0); }
 }
 
-/* ---------- Chapter index (table of contents) ---------- */
-.carte-index {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: clamp(2.75rem, 5vw, 4.5rem);
-  margin-bottom: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.carte-index a {
-  position: relative;
-  display: grid;
-  min-height: 9.75rem;
-  align-content: end;
-  gap: 0.3rem;
-  padding: 1.1rem;
-  overflow: hidden;
-  border: 1px solid rgba(255, 248, 237, 0.1);
-  border-radius: var(--radius-md);
-  background: linear-gradient(160deg, rgba(255, 248, 237, 0.07), rgba(255, 248, 237, 0.02));
-  color: var(--ivory);
-  text-decoration: none;
-  transition: transform 0.5s var(--ease-gallery), border-color 0.3s ease;
-}
-
-.carte-index a::after {
-  position: absolute;
-  right: 1.1rem;
-  bottom: 0;
-  left: 1.1rem;
-  height: 2px;
-  background: var(--accent);
-  content: "";
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s var(--ease-gallery);
-}
-
-.carte-index__no {
-  color: var(--accent);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-}
-
-.carte-index__name {
-  max-width: 9ch;
-  font-family: var(--display);
-  font-size: 1.3rem;
-  line-height: 1.05;
-}
-
-.carte-index__meta {
-  color: rgba(255, 248, 237, 0.6);
-  font-size: 0.78rem;
-}
-
-.carte-index__art {
-  position: absolute;
-  top: 0.65rem;
-  right: 0.65rem;
-  width: 4.4rem;
-  height: 4.4rem;
-  object-fit: contain;
-  filter: drop-shadow(0 0.6rem 0.8rem rgba(0, 0, 0, 0.45));
-  transition: transform 0.6s var(--ease-gallery);
-}
-
-.carte-index__art.is-photo,
-.carte-group__art.is-photo {
-  border: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .carte-index a:hover {
-    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-    transform: translateY(-4px);
-  }
-
-  .carte-index a:hover::after {
-    transform: scaleX(1);
-  }
-
-  .carte-index a:hover .carte-index__art {
-    transform: rotate(-8deg) scale(1.08);
-  }
-}
-
-/* ---------- Sticky chapter bar + search ---------- */
+/* ---------- Chapter line: the five chapters, once, then search ---------- */
 .carte-nav {
   position: sticky;
   z-index: 30;
   top: 4.5rem;
-  padding-block: 0.7rem;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.3s ease;
 }
 
 .carte-nav.is-stuck {
-  background: rgba(26, 10, 16, 0.84);
-  box-shadow: 0 1px 0 rgba(255, 248, 237, 0.08);
+  background: rgba(26, 10, 16, 0.9);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
 }
 
 .carte-nav__bar {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  gap: 1.5rem;
+  border-bottom: 1px solid rgba(255, 248, 237, 0.14);
 }
 
 .carte-nav__links {
@@ -4132,12 +4059,10 @@ body.page-menu {
   display: flex;
   min-width: 0;
   flex: 1;
-  gap: 0.2rem;
-  padding: 0.32rem;
+  gap: clamp(1.6rem, 3.2vw, 3rem);
+  margin-inline: -0.5rem; /* room for the keyboard outline, which this row would clip */
+  padding-inline: 0.5rem;
   overflow-x: auto;
-  border: 1px solid rgba(255, 248, 237, 0.12);
-  border-radius: 999px;
-  background: rgba(255, 248, 237, 0.05);
   scrollbar-width: none;
 }
 
@@ -4146,59 +4071,55 @@ body.page-menu {
 }
 
 .carte-nav__links a {
-  position: relative;
-  z-index: 1;
+  display: flex;
+  min-height: 2.8rem;
   flex: none;
-  padding: 0.6rem 1.05rem;
-  border-radius: 999px;
+  margin-block: 0.4rem;
+  align-items: center;
   color: rgba(255, 248, 237, 0.74);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 420;
   text-decoration: none;
-  text-transform: uppercase;
   transition: color 0.3s ease;
 }
 
 .carte-nav__links a[aria-current] {
-  color: #2a0f19;
+  color: var(--ivory);
 }
+
+.carte-nav :is(a, button):focus-visible { outline: 2px solid #efc28a; outline-offset: 3px; }
 
 .carte-nav__indicator {
   position: absolute;
-  z-index: 0;
-  top: 0.32rem;
-  bottom: 0.32rem;
+  bottom: 0;
   left: 0;
   width: var(--indicator-width, 0px);
-  border-radius: 999px;
-  background: linear-gradient(110deg, #f0749d 0%, #ffc6d6 55%, #ecb67a 100%);
+  height: 2px;
+  background: #efc28a;
   transform: translateX(var(--indicator-x, 0px));
   transition: transform 0.5s var(--ease-gallery), width 0.5s var(--ease-gallery);
 }
 
 .carte-nav__search {
   display: inline-flex;
-  min-height: 2.9rem;
+  min-height: 2.8rem;
   flex: none;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 1rem;
-  border: 1px solid rgba(255, 248, 237, 0.16);
-  border-radius: 999px;
-  background: rgba(255, 248, 237, 0.05);
-  color: var(--ivory);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  gap: 0.55rem;
+  margin-block: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 248, 237, 0.86);
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.3s ease, color 0.3s ease;
+  transition: color 0.3s ease;
 }
 
 .carte-nav__search[aria-expanded="true"] {
-  border-color: #f0749d;
-  color: #ffc6d6;
+  color: #efc28a;
 }
 
 .carte-search {
@@ -4224,6 +4145,11 @@ body.page-menu {
   border-color: #f0749d;
   box-shadow: 0 0 0 3px rgba(240, 116, 157, 0.25);
   outline: none;
+}
+
+/* The browser draws this cross in blue. */
+.carte-search input::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(2.6);
 }
 
 .carte-search__status {
@@ -4320,8 +4246,8 @@ body.page-menu {
 .carte-chapter__head h2 {
   margin: 0;
   font-size: clamp(2.6rem, 5.4vw, 4.8rem);
-  font-weight: 520;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
   line-height: 0.95;
 }
 
@@ -4397,6 +4323,7 @@ body.page-menu {
 .carte-group__head h3 {
   margin: 0;
   font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 500;
   letter-spacing: -0.02em;
 }
 
@@ -4570,6 +4497,7 @@ body.page-menu {
   margin: 0;
   color: var(--family);
   font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+  font-weight: 500;
   letter-spacing: -0.02em;
 }
 
@@ -4727,7 +4655,8 @@ body.page-menu {
 .gelato-story__lead h2 {
   margin: 1rem 0;
   font-size: clamp(2.6rem, 5vw, 4.4rem);
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
   line-height: 0.98;
 }
 
@@ -5202,20 +5131,6 @@ body.page-menu {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 68rem) {
-  .carte-index {
-    display: flex;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .carte-index li {
-    min-width: 12rem;
-    flex: 1 0 12rem;
-    scroll-snap-align: start;
-  }
-
   .menu-explore__row {
     display: flex;
     overflow-x: auto;
@@ -5238,7 +5153,7 @@ body.page-menu {
 @media (max-width: 56.25rem) {
   /* One column: keep the glow behind the cup, not the words. */
   .carte-hero {
-    background: radial-gradient(24rem 22rem at 50% 45rem, rgba(150, 44, 66, 0.42), transparent 74%), var(--night);
+    background: radial-gradient(22rem 22rem at 50% 42rem, rgba(140, 32, 68, 0.3), transparent 74%), var(--night);
   }
 
   .carte-hero__inner,
@@ -5288,10 +5203,21 @@ body.page-menu {
     display: none;
   }
 
+  .carte-nav__bar {
+    gap: 0.5rem;
+  }
+
+  /* The names slide sideways; the soft edge shows there are more. */
+  .carte-nav__links {
+    margin-left: calc(var(--gutter) * -1);
+    padding: 0 2.5rem 0 var(--gutter);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 3.5rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 3.5rem), transparent);
+  }
+
   .carte-nav__search {
-    width: 2.9rem;
-    justify-content: center;
-    padding: 0;
+    width: 2.75rem;
+    justify-content: flex-end;
   }
 
   .carte-chapter__head {
@@ -6878,7 +6804,7 @@ body.page-visit {
 @media (max-width: 56.25rem) { .site-footer { padding-inline: 0; } }
 
 /* Allergy line, on the first screen of the menu. */
-.carte-hero__allergy { width: fit-content; text-wrap: balance; margin: 1.6rem 0 0; color: rgba(255, 248, 237, 0.8); font-size: 0.95rem; line-height: 1.5; }
+.carte-hero__allergy { width: fit-content; text-wrap: balance; margin: 2.2rem 0 0; color: rgba(255, 248, 237, 0.74); font-size: 0.95rem; line-height: 1.5; }
 .carte-hero__allergy strong { color: #efc28a; }
 
 /* Visit map: a note shows until Google's map arrives, and our bar sits under the map, not over Google's controls. */

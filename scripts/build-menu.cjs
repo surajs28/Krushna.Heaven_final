@@ -43,15 +43,15 @@ const menuSchema = {
 
 // Chapter dressing: accent from the printed menu, a banner photo and a short marginal note.
 const chapterArt = {
-  gelato: {accent: '#f0749d', note: 'indulge in happiness, scoop by scoop', mark: 'scoop-fruit',
+  gelato: {accent: '#f0749d', note: 'indulge in happiness, scoop by scoop',
     banner: {src: `${G}11-gelato-counter.webp`, srcset: `${G}responsive/11-gelato-counter-800.webp 800w, ${G}11-gelato-counter.webp 1360w`, w: 1360, h: 1020, alt: 'The pastel gelato counter at Krushna’s Heaven', caption: 'The gelato counter', position: 'center 58%'}},
-  woodfire: {accent: '#ef7a5d', note: 'sourdough, straight from the oven', mark: 'pizza-sourdough', markPhoto: true,
+  woodfire: {accent: '#ef7a5d', note: 'sourdough, straight from the oven',
     banner: {src: 'assets/krushna/dna/woodfire-pizza.webp', srcset: 'assets/krushna/dna/woodfire-pizza-480.webp 480w, assets/krushna/dna/woodfire-pizza.webp 800w', w: 800, h: 1200, alt: 'Sourdough pizza with a blistered crust, mozzarella and basil', caption: 'Sourdough pizza', position: 'center 42%'}},
-  brews: {accent: '#5fb7ae', note: 'pour, sip, stay a while', mark: 'cappuccino',
+  brews: {accent: '#5fb7ae', note: 'pour, sip, stay a while',
     banner: {src: `${G}08-signature-coffee.webp`, srcset: `${G}responsive/08-signature-coffee-800.webp 800w, ${G}08-signature-coffee.webp 1600w`, w: 1600, h: 900, alt: 'Latte art on a wooden tray beside coffee beans', caption: 'A moment for coffee', position: 'center 50%'}},
-  waffles: {accent: '#e8b64c', note: 'leave room for something sweet', mark: 'stick-waffle',
+  waffles: {accent: '#e8b64c', note: 'leave room for something sweet',
     banner: {src: `${G}10-chocolate-sundae.webp`, srcset: `${G}responsive/10-chocolate-sundae-800.webp 800w, ${G}10-chocolate-sundae.webp 900w`, w: 900, h: 1600, alt: 'Chocolate sundae with sauce, nuts and a wafer in a glass bowl', caption: 'Something sweet', position: 'center 48%'}},
-  savoury: {accent: '#f2a65a', note: 'for the whole table', mark: 'burger',
+  savoury: {accent: '#f2a65a', note: 'for the whole table',
     banner: {src: `${G}09-croissant-savoury-bite.webp`, srcset: `${G}responsive/09-croissant-savoury-bite-800.webp 800w, ${G}09-croissant-savoury-bite.webp 1600w`, w: 1600, h: 899, alt: 'Filled croissant sandwich with fries and two dips', caption: 'Croissant sandwich with fries', position: 'center 55%'}},
 };
 const groupArt = {
@@ -217,32 +217,24 @@ const gelatoStory = `
       </div>
     </section>`;
 
-const counts = {
-  gelato: (c) => `${c.groups.filter((g) => familyColour[g.id]).reduce((n, g) => n + g.items.length, 0)} flavours · ${c.groups.filter((g) => !familyColour[g.id] && g.id !== 'cones-baskets').reduce((n, g) => n + g.items.length, 0)} treats`,
-  default: (c) => `${c.groups.reduce((n, g) => n + g.items.length, 0)} on the menu`,
-};
-
 const main = `<main id="main" class="carte">
-    <section class="carte-hero" aria-labelledby="menu-title" data-ambient>
+    <section class="carte-hero" aria-labelledby="menu-title">
       <div class="carte-hero__inner container">
         <div class="carte-hero__copy">
           <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span aria-current="page">The menu</span></nav>
           <h1 id="menu-title">The <em class="glow-text">menu.</em></h1>
-          <p class="carte-hero__lede">Every craving has its own chapter. Gelato, sourdough pizza, brews, waffles and savoury plates, all made for sharing.</p>
+          <p class="carte-hero__lede">Gelato, sourdough pizza, brews, waffles and savoury plates, all made for sharing.</p>
           <div class="carte-hero__actions">
             <a class="button" href="#gelato">Start with gelato <i data-lucide="arrow-down"></i></a>
-            <a class="carte-hero__download" href="${PDF}" download><b>Download the menu</b> <span>PDF · ${pdfSize}</span></a>
+            <a class="carte-hero__download" href="${PDF}" download><b>Download the menu</b> <span>PDF</span></a>
           </div>
           <p class="carte-hero__allergy"><strong>Have an allergy?</strong> Please tell our team before you order.</p>
         </div>
         <div class="carte-hero__art" aria-hidden="true">
-          <div class="carte-hero__arch"><img src="${ART}gelato-cup.webp" alt="" fetchpriority="high" /></div>
+          <div class="carte-hero__arch"><img src="${ART}gelato-cup.webp" srcset="${ART}gelato-cup.webp 457w, ${ART}gelato-cup-914.webp 914w" sizes="(max-width: 56.25rem) min(62vw, 17rem), 24rem" width="457" height="800" alt="" fetchpriority="high" /></div>
           <svg class="carte-hero__outline" viewBox="0 0 200 300" preserveAspectRatio="none"><path d="M2 298V118C2 72 40 48 69 31C85 22 95 13 100 2C105 13 115 22 131 31C160 48 198 72 198 118V298H2Z" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke" /></svg>
         </div>
       </div>
-      <ol class="carte-index container">${menuChapters.map((c, i) => `
-        <li style="--accent: ${chapterArt[c.id].accent}"><a href="#${c.id}"><span class="carte-index__no">${String(i + 1).padStart(2, '0')}</span><span class="carte-index__name">${esc(c.title)}</span><span class="carte-index__meta">${(counts[c.id] ?? counts.default)(c)}</span><img class="carte-index__art${chapterArt[c.id].markPhoto ? ' is-photo' : ''}" src="${ART}${chapterArt[c.id].mark}.webp" alt="" loading="lazy" /></a></li>`).join('')}
-      </ol>
     </section>
 
     <div class="carte-nav" data-carte-nav>
