@@ -63,6 +63,13 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 - Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
 - Scoop images remain illustrative and are small (about 400 px). One real, dark, side-lit photograph per family is wanted, Fruit fresh first because its current image shows chocolate scoops.
 
+### “Open now” badge — 30 December 2026
+
+- Requested by the user. It sits above the directions buttons on the homepage visit card and the Visit page opener, and reads “Open now, until 1:30 AM”, “Closing soon, at 1:30 AM” (last 30 minutes) or “Closed now, opens at 8:00 AM”.
+- It uses Pune time for every visitor and the hours in `src/site/seo.json`. It does not know about holidays. Without JavaScript it stays hidden; the written hours remain.
+- Hours still need the owner's confirmation: the café's previous website and Instagram agree with 8:00 AM–1:30 AM, while Google says 10 AM–2 AM. If they change, update `src/site/seo.json` and the written hours on every page.
+- Source: `src/open-now.ts`; test: `tests/open-now.test.cjs`.
+
 ### Design and motion decisions
 
 The implementation reuses the existing Fraunces/Karla typography, ivory text, wine/night backgrounds, raspberry actions and restrained amber details. The Qissa research informed photographic pacing, chapter storytelling, image reveals and scroll flow. The film player, DNA depth/orbit, gallery reel, viewer and chapter interactions were retained and refined.
@@ -83,7 +90,7 @@ The preserved local preview is `../Krushna.Heaven_local-preview/`, served at `ht
 
 SEO configuration is `../Krushna.Heaven_local-preview/src/site/seo.json`; generation is handled by `scripts/build-seo.cjs` during the build. The canonical origin is configured as `https://krushna-heaven-final.vercel.app`. The Vercel configuration builds static output and redirects /index.html to the root. This configuration is now deployed.
 
-The build and all 49 tests pass (38 at the earlier release, plus eleven added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
+The build and all 52 tests pass (38 at the earlier release, plus fourteen added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
 
 ### What remains
 

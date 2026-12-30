@@ -6792,3 +6792,30 @@ body.page-visit {
   font-style: italic;
   line-height: 1.3;
 }
+
+/* Live opening status, beside the directions buttons. */
+.open-now {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  color: var(--ivory);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.open-now[hidden] { display: none; }
+.open-now::before {
+  width: 0.6rem;
+  height: 0.6rem;
+  flex: none;
+  border-radius: 50%;
+  background: #7ed29a;
+  box-shadow: 0 0 0 0.25rem rgba(126, 210, 154, 0.2);
+  content: "";
+}
+.open-now[data-open-now="closing"]::before { background: #efc28a; box-shadow: 0 0 0 0.25rem rgba(239, 194, 138, 0.2); }
+.open-now[data-open-now="closed"]::before { border: 2px solid #d8bdc4; background: transparent; box-shadow: none; }
+.open-now + .page-opener__actions { margin-top: 1.1rem; }
+.home-visit__card .open-now { margin: 0 0 1.1rem; }
