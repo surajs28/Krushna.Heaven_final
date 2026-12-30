@@ -400,7 +400,7 @@ body.page-home--gelato .home-menu-trigger > .menu-lines { display: inline-block;
   .flavour-room__names li { padding-block: .3rem; }
   .flavour-room__names li + li { border-top: 1px solid rgba(239, 194, 138, .22); }
   .flavour-room__name { font-size: clamp(1.1rem, 4.9vw, 1.4rem); }
-  .flavour-room__copy .button { justify-self: center; }
+  .flavour-room__copy .button { position: relative; top: .55rem; justify-self: center; }
   .flavour-room__line { margin-top: .7rem; }
   .flavour-room__track img { width: 2.6rem; }
   .flavour-room__stops button { min-height: 3.6rem; padding: .7rem .25rem .2rem; }
