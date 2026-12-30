@@ -16,10 +16,3 @@ test('The gallery address follows the photo by its stable ID', () => {
   assert.equal(ids.length, 11);
   assert.equal(new Set(ids).size, 11);
 });
-
-test('One labelled button pauses the film, flavour band and lights', () => {
-  assert.match(read('public/index.html'), /<button class="motion-toggle" type="button" aria-label="Pause background motion" data-motion-toggle hidden>/);
-  assert.match(read('src/site.ts'), /if \(motionPaused\(\) \|\| menuOpen/);
-  assert.match(read('src/ambient-lights.ts'), /is-motion-paused/);
-  assert.match(read('public/site.css'), /\.is-motion-paused \.flavour-band__track\{animation-play-state:paused\}/);
-});

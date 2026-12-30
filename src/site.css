@@ -6837,31 +6837,3 @@ body.page-visit {
 @media (min-width: 90rem) {
   .reviews__track { --cards: 3; }
 }
-
-/* Pause button for the hero film and other background motion. */
-.motion-toggle {
-  position: absolute;
-  z-index: 3;
-  right: var(--gutter);
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  padding: 0;
-  border: 1px solid rgba(255, 248, 237, 0.45);
-  border-radius: 50%;
-  background: rgba(39, 5, 16, 0.55);
-  color: var(--ivory);
-  cursor: pointer;
-}
-.motion-toggle[hidden] { display: none; }
-.motion-toggle svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
-.motion-toggle__play,
-.is-motion-paused .motion-toggle__pause { display: none; }
-.is-motion-paused .motion-toggle__play { display: inline; }
-.motion-toggle:focus-visible { outline-color: var(--ivory); }
-.is-motion-paused .flavour-band__track { animation-play-state: paused; }
-@media (hover: hover) and (pointer: fine) {
-  .motion-toggle:hover { border-color: var(--ivory); background: rgba(39, 5, 16, 0.85); }
-}

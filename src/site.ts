@@ -134,26 +134,6 @@ const hero = document.querySelector<HTMLElement>("[data-hero]");
 const heroVideo = document.querySelector<HTMLVideoElement>("[data-hero-video]");
 const mobileFilm = window.matchMedia("(max-width: 40rem)");
 
-// One button stops the hero film, the flavour band and the drifting lights. The choice lasts for the visit.
-const motionToggle = document.querySelector<HTMLButtonElement>("[data-motion-toggle]");
-const motionPaused = () => root.classList.contains("is-motion-paused");
-const setMotionPaused = (paused: boolean) => {
-  root.classList.toggle("is-motion-paused", paused);
-  motionToggle?.setAttribute("aria-label", paused ? "Play background motion" : "Pause background motion");
-  document.dispatchEvent(new Event("motion-toggle"));
-};
-try { if (sessionStorage.getItem("kh-motion") === "paused") setMotionPaused(true); } catch { /* Storage unavailable. */ }
-if (motionToggle) {
-  // With reduced motion nothing is moving, so there is nothing to pause.
-  const syncToggle = () => { motionToggle.hidden = reducedMotion.matches; };
-  syncToggle();
-  reducedMotion.addEventListener?.("change", syncToggle);
-  motionToggle.addEventListener("click", () => {
-    setMotionPaused(!motionPaused());
-    try { sessionStorage.setItem("kh-motion", motionPaused() ? "paused" : "playing"); } catch { /* Lasts for this page only. */ }
-  });
-}
-
 if (hero && heroVideo) {
   const syncPoster = () => {
     const nextPoster = mobileFilm.matches
@@ -175,7 +155,7 @@ if (hero && heroVideo) {
   let webmFallbackUsed = false;
 
   const syncPlayback = async () => {
-    if (motionPaused() || menuOpen || !heroVisible || document.hidden || reducedMotion.matches || preserveData || !heroVideo.getAttribute("src")) {
+    if (menuOpen || !heroVisible || document.hidden || reducedMotion.matches || preserveData || !heroVideo.getAttribute("src")) {
       heroVideo.pause();
       return;
     }
@@ -232,7 +212,6 @@ if (hero && heroVideo) {
     void syncPlayback();
   });
   document.addEventListener("visibilitychange", () => void syncPlayback());
-  document.addEventListener("motion-toggle", () => void syncPlayback());
   new IntersectionObserver(
     ([entry]) => {
       heroVisible = entry.isIntersecting && entry.intersectionRatio > 0.08;
