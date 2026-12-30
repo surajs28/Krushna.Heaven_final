@@ -4,7 +4,7 @@
 
 ## Current handoff — Mr Gelato positioning and completed local work
 
-This section records the current result and takes precedence over earlier proposals and implementation history below. Implementation, content cleanup and SEO integration are complete. The user has now authorised publishing this local version to GitHub and Vercel. Physical phone testing and owner confirmation of disputed details remain pending.
+This section records the current result and takes precedence over earlier proposals and implementation history below. Implementation, content cleanup and SEO integration are complete. The user authorised publication, and the implementation is now pushed to GitHub and live on Vercel. Physical phone testing and owner confirmation of disputed details remain pending.
 
 ### The business goal
 
@@ -43,9 +43,9 @@ The logo uses the artwork supplied by the user, rendered in ivory through an SVG
 
 ### Local files, SEO and validation
 
-The preserved local preview is `../Krushna.Heaven_local-preview/`, served at `http://localhost:4202/`. Publication is being prepared in the clean `../Krushna.Heaven_publish/` checkout based on remote main at `b0cb78e`. This file remains the single intent record and is included at the repository root. Older dirty worktrees are preserved.
+The preserved local preview is `../Krushna.Heaven_local-preview/`, served at `http://localhost:4202/`. The clean publishing checkout is `../Krushna.Heaven_publish/`, based on the previous remote main at `b0cb78e`. Website release `bc28c00` is pushed to main and deployed successfully to Vercel. This file remains the single intent record and is included at the repository root. Older dirty worktrees are preserved.
 
-SEO configuration is `../Krushna.Heaven_local-preview/src/site/seo.json`; generation is handled by `scripts/build-seo.cjs` during the build. The canonical origin is configured as `https://krushna-heaven-final.vercel.app`. The local Vercel configuration prepares static output and a root redirect for future approved publication.
+SEO configuration is `../Krushna.Heaven_local-preview/src/site/seo.json`; generation is handled by `scripts/build-seo.cjs` during the build. The canonical origin is configured as `https://krushna-heaven-final.vercel.app`. The Vercel configuration builds static output and redirects /index.html to the root. This configuration is now deployed.
 
 The build and all 38 tests pass. Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
 
@@ -54,7 +54,7 @@ The build and all 38 tests pass. Checks covered 283 local link/asset references,
 1. Final visual approval of all five pages and the opening logo motion.
 2. Physical Android Chrome testing of gestures, pinch zoom, playback and mobile-data loading. Real-device performance and slow-network playback remain unverified.
 3. Owner confirmation of disputed prices and any future product-specific claims or serving weights.
-4. Complete and verify the authorised GitHub/Vercel publication; record its result in this file.
+4. Continue from the published GitHub main branch; review future edits locally and obtain publication approval when needed.
 5. Public structured-data validation, Search Console verification, sitemap submission and post-launch checks.
 
 ## Claude Code handoff and publication authority
@@ -97,6 +97,12 @@ Use Node 24, npm ci, npm run build, node --test tests/*.test.cjs, then npm run p
 3. Ask the owner for the six disputed family-pack prices. Keep Ask us until confirmed; do not invent values, serving weights, recipes or dietary claims.
 4. Obtain final owner review of brand hierarchy, menu, opening hours and contact facts.
 5. Validate the public structured data, connect Search Console and submit /sitemap.xml with account access. Do not promise search ranking.
+
+### Verified publication result
+
+Website implementation commit: **bc28c00bd4b3120a0772d3a03c81719a66124c54**. GitHub main was updated without force-pushing. Vercel reported a successful deployment from that commit. All five live pages matched the publishing build after normalising Git line endings. Shared CSS/JavaScript, menu runtime, Mr Gelato source logo, robots.txt and sitemap.xml matched byte for byte. The /index.html redirect returned 308 to /. Both MP4 and WebM desktop/mobile hero sources returned valid 206 byte-range responses. Production build and all 38 regression tests passed before publication.
+
+Client link: https://krushna-heaven-final.vercel.app/ . Use this rather than older localhost or GitHub Pages links. This release does not establish real-device gesture or slow-network performance; those checks remain open. A following documentation-only commit records this release and does not change the website output.
 
 ## Earlier direction and implementation history
 
