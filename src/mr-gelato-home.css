@@ -391,7 +391,9 @@ body.page-home--gelato .home-menu-trigger > .menu-lines { display: inline-block;
   .flavour-room__light--fruit { background: radial-gradient(circle at 50% 31%, #c22c62 0%, #7c1340 30%, #3a0820 64%, #1f0712 100%); }
   .flavour-room__light--cream { background: radial-gradient(circle at 50% 31%, #b89a78 0%, #755844 30%, #382622 64%, #1f1214 100%); }
   .flavour-room__light--premium { background: radial-gradient(circle at 50% 31%, #b8701c 0%, #70400f 30%, #331b0b 64%, #1c0e0a 100%); }
-  .flavour-room__inner { padding-block: 5rem .6rem; }
+  /* The logo keeps to the top; spare height opens up around the scoop, not above the logo. */
+  .flavour-room__inner { grid-template-rows: auto 1fr auto auto; align-content: stretch; padding-block: 4.9rem .6rem; }
+  .flavour-room__stage { align-self: center; }
   .flavour-room__mark { width: clamp(3.4rem, 9.5svh, 5rem); justify-self: center; }
   .flavour-room__scoop { width: 100%; margin: .5rem 0 .7rem; }
   .flavour-room__scoop img { height: clamp(9.5rem, 29svh, 18rem); filter: drop-shadow(0 1.2rem 1.2rem rgba(0, 0, 0, .4)); }
@@ -409,10 +411,10 @@ body.page-home--gelato .home-menu-trigger > .menu-lines { display: inline-block;
 }
 /* Browser bars showing: three flavours and tighter spacing keep the whole line on one screen. */
 @media (max-width: 40rem) and (max-height: 50rem) {
-  .flavour-room__inner { padding-block: 4.85rem .3rem; }
+  .flavour-room__inner { padding-block: 4.75rem .3rem; }
   .flavour-room__mark { width: clamp(3.1rem, 8.5svh, 4.4rem); }
   .flavour-room__scoop { margin: .3rem 0 .5rem; }
-  .flavour-room__scoop img { height: 25.5svh; }
+  .flavour-room__scoop img { height: 24.5svh; }
   .flavour-room__names { margin: .3rem 0 .6rem; }
   .flavour-room__names li { padding-block: .2rem; }
   .flavour-room__names li:nth-child(4) { display: none; }

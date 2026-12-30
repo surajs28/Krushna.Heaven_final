@@ -66,6 +66,7 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 ### Flavour Room on phones follows the laptop scene — 30 December 2026 (approved and published)
 
 - Phones up to 40rem wide: logo, scoop and family name are centred, the light sits behind the scoop, the name is on one line and never touches the photo, and the flavours are a ruled list.
+- The logo sits just under the header at the user's request; spare height goes around the scoop.
 - Short screens show three flavours, very short ones two, so the whole line stays on one screen. Laptop and tablet layouts are unchanged.
 
 ### Reviews change by themselves — 30 December 2026 (approved and published)
