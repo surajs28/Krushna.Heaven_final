@@ -52,6 +52,17 @@ Questions for the owner: more real gelato photographs; whether the pink gelato c
 - **Owner must confirm opening hours:** the site says 8:00 AM–1:30 AM daily, while the Google listing says 10 AM–2 AM daily. Not changed.
 - Owner should also check printed prices that look inconsistent: Coconut single (130), Pink Guava family (300), Rose Melody family (400), and the 650 large packs for Blueberry Cheesecake, Raspberry Cheesecake and Mango Alphonso.
 
+### The Flavour Room — 30 December 2026
+
+The user approved the mockup, reviewed a working local preview, and authorised publishing it.
+
+- It replaces the four “Find your favourite” cards on the homepage and keeps the `#mr-gelato` anchor. The hero film, DNA carousel, menu and other pages are unchanged.
+- One family fills the section at a time: cocoa, berry, warm ivory or amber light, one large scoop, five real flavour names (four on phones and short laptops) and one menu link. It opens on Fruit fresh.
+- The cart from the supplied Mr Gelato logo is the selector. It rolls along an amber line to the chosen family. It is cropped from the supplied artwork, not redrawn. No WebGL, autoplay or scroll-holding is used.
+- Names and tags come from the catalogue at build time; the build stops if a name leaves its family. Without JavaScript the families stack. Reduced motion changes rooms instantly.
+- Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
+- Scoop images remain illustrative and are small (about 400 px). One real, dark, side-lit photograph per family is wanted, Fruit fresh first because its current image shows chocolate scoops.
+
 ### Design and motion decisions
 
 The implementation reuses the existing Fraunces/Karla typography, ivory text, wine/night backgrounds, raspberry actions and restrained amber details. The Qissa research informed photographic pacing, chapter storytelling, image reveals and scroll flow. The film player, DNA depth/orbit, gallery reel, viewer and chapter interactions were retained and refined.
@@ -72,7 +83,7 @@ The preserved local preview is `../Krushna.Heaven_local-preview/`, served at `ht
 
 SEO configuration is `../Krushna.Heaven_local-preview/src/site/seo.json`; generation is handled by `scripts/build-seo.cjs` during the build. The canonical origin is configured as `https://krushna-heaven-final.vercel.app`. The Vercel configuration builds static output and redirects /index.html to the root. This configuration is now deployed.
 
-The build and all 46 tests pass (38 at the earlier release, plus eight added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
+The build and all 49 tests pass (38 at the earlier release, plus eleven added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
 
 ### What remains
 

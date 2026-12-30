@@ -21,6 +21,7 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { mountAmbientLights } from "./ambient-lights";
+import { mountFlavourRoom } from "./flavour-room";
 import { mountGalleryReel } from "./gallery-reel";
 import {
   dnaCardScrollTop,
@@ -1077,6 +1078,8 @@ if (galleryGrid && galleryViewer) {
 
 // Night sections share one drifting field of café lights.
 document.querySelectorAll<HTMLElement>("[data-ambient]").forEach((section) => mountAmbientLights(section, reducedMotion));
+
+document.querySelectorAll<HTMLElement>("[data-flavour-room]").forEach(mountFlavourRoom);
 
 // Homepage: just the photos moving; "View the full gallery" and each photo open gallery.html.
 document.querySelectorAll<HTMLElement>("[data-reel]").forEach((slider) => mountGalleryReel(slider, reducedMotion));

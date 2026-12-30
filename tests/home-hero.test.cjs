@@ -9,7 +9,7 @@ const pages = ['index', 'menu', 'story', 'gallery', 'visit'].map((name) => read(
 test('The hero uses the cropped logo and the promotional photograph is not published', () => {
   assert.match(pages[0], /<image href="assets\/mr-gelato\/logo-mark\.png"/);
   assert.doesNotMatch(pages.join(''), /logo-source/);
-  assert.deepEqual(fs.readdirSync(path.join(root, 'public/assets/mr-gelato')), ['logo-mark.png']);
+  assert.deepEqual(fs.readdirSync(path.join(root, 'public/assets/mr-gelato')), ['logo-mark.png', 'signature-cart.webp', 'signature-ivory.webp']);
   assert.ok(fs.statSync(path.join(root, 'public/assets/mr-gelato/logo-mark.png')).size < 50000);
 });
 
