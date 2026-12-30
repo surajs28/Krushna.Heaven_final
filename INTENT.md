@@ -63,7 +63,7 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 - Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
 - Scoop images remain illustrative and are small (about 400 px). One real, dark, side-lit photograph per family is wanted, Fruit fresh first because its current image shows chocolate scoops.
 
-### Reviews change by themselves — 30 December 2026 (local, awaiting approval)
+### Reviews change by themselves — 30 December 2026 (approved and published)
 
 - The heading sits above the cards so a full set fits: 4 on large screens, 3 on laptops, 2 on tablets, 1 on phones.
 - The set changes every nine seconds. It waits while the pointer is on a card, a review is opened with "Read more", or the keyboard is in the section, and never moves with reduced motion. The arrows stay and loop round.
