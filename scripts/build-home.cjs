@@ -59,12 +59,19 @@ const room = `
         <img class="flavour-room__mark" src="assets/mr-gelato/signature-ivory.webp" alt="Mr Gelato, The Taste of Italy" width="394" height="374" loading="lazy" decoding="async" />
         <div class="flavour-room__stage">${panels}
         </div>
-        <div class="flavour-room__line" data-room-line hidden>
+        <div class="flavour-room__line" data-room-line style="--stop: ${opening}" hidden>
           <div class="flavour-room__track" aria-hidden="true"><img src="assets/mr-gelato/signature-cart.webp" alt="" width="150" height="200" loading="lazy" decoding="async" /></div>
           <div class="flavour-room__stops" role="group" aria-label="Choose a flavour family">${stops}</div>
         </div>
         <p class="flavour-room__note">Serving images are illustrative.</p>
-      </div>`;
+      </div>
+      <script>
+        // Show one room before the first paint, so the stacked no-script version never flashes.
+        (function (room) {
+          room.classList.add('is-ready');
+          room.querySelector('[data-room-line]').hidden = false;
+        })(document.currentScript.parentNode);
+      </script>`;
 const htmlPath = path.join(root, 'public/index.html');
 let html = fs.readFileSync(htmlPath, 'utf8');
 const marker = /<!-- GELATO_FAMILIES:START -->[\s\S]*?<!-- GELATO_FAMILIES:END -->/;

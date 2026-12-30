@@ -22,5 +22,5 @@ test('Exactly one family opens first and the line waits for JavaScript', () => {
   assert.equal((room.match(/data-room-panel/g) || []).length, 4);
   assert.equal((room.match(/flavour-room__panel is-on/g) || []).length, 1);
   assert.equal((room.match(/aria-pressed="true"/g) || []).length, 1);
-  assert.match(room, /data-room-line hidden/);
+  assert.match(room, /data-room-line style="--stop: 1" hidden/);
 });
