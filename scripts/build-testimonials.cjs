@@ -43,8 +43,7 @@ function render(data) {
     <section class="reviews${sample ? ' reviews--sample' : ''}" aria-labelledby="reviews-title" data-reviews>
       <div class="reviews__inner container">
         <header class="reviews__head">
-          <p class="eyebrow-line reveal">Guest reviews</p>
-          <h2 id="reviews-title" class="reveal d1">Loved at <em class="glow-text">our tables.</em></h2>
+          <h2 id="reviews-title" class="reveal d1">What guests say</h2>
           <p class="reviews__summary reveal d2">${summary}</p>${data.summary ? `
           <p class="reviews__intro reveal d2">${esc(data.summary)}</p>` : ''}${sample ? `
           <p class="reviews__note reveal d2">Sample reviews for layout only. Real ${esc(data.source)} reviews will replace them before this goes live.</p>` : ''}

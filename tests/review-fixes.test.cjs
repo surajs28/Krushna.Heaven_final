@@ -13,8 +13,8 @@ test('Menu section links clear an active search', () => {
 test('The gallery address follows the photo by its stable ID', () => {
   assert.match(read('src/site.ts'), /history\.replaceState\(history\.state, "", `#\$\{photoId\}`\)/);
   const ids = [...read('public/gallery.html').matchAll(/<figure[^>]*id="(photo-\d+)"/g)].map((m) => m[1]);
-  assert.equal(ids.length, 11);
-  assert.equal(new Set(ids).size, 11);
+  assert.equal(ids.length, 9);
+  assert.equal(new Set(ids).size, 9);
 });
 
 test('Opening the menu never swaps in a second, unstyled label', () => {

@@ -6813,3 +6813,36 @@ body.page-visit {
 @media (min-width: 90rem) {
   .reviews__track { --cards: 3; }
 }
+
+/* Fewer template habits (30 December 2026): plain ivory headings, no icon boxes, no floating panels. */
+.glow-text { background: none; color: inherit; -webkit-text-fill-color: currentColor; font-style: normal; font-weight: inherit; }
+.carte-hero .glow-text, .lost .glow-text { font-style: italic; }
+:is(.gallery-reel, .menu-explore, .dish-stories, .feast, .home-story__copy, .visit-info, .arrive, .roof, .hello, .reviews, .gallery-cta) h2 { margin-top: 0; font-weight: 460; }
+.chapter__no, .story-chapters__thread { display: none; }
+.chapter::before { display: none; }
+.roof, .hello { background: var(--night); }
+.roof .container, .hello .container { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); gap: clamp(2rem, 6vw, 6rem); }
+.roof__head, .hello__head { max-width: none; margin: 0; text-align: left; }
+.hello__head p { margin-left: 0; }
+.roof__grid, .hello__grid { display: block; }
+.roof-card, .hello-tile { border: 0; border-top: 1px solid rgba(239, 194, 138, 0.32); border-radius: 0; background: none; transform: none; }
+.roof-card { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0.4rem 2rem; padding: 1.7rem 0; }
+.roof-card h3 { grid-row: span 2; margin: 0; font-size: 1.7rem; font-weight: 440; }
+.roof-card__link { justify-self: start; min-height: 2.75rem; color: var(--ivory); text-decoration: underline; text-decoration-color: rgba(239, 194, 138, 0.7); text-underline-offset: 0.35em; }
+.hello-tile { grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); align-items: baseline; padding: 1.4rem 0; }
+.hello-tile__label { color: rgba(255, 248, 237, 0.74); font-size: 1rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.hello-tile__value { font-size: clamp(1.25rem, 2.2vw, 1.8rem); }
+.gallery-cta { padding: clamp(3rem, 6vw, 5rem) 0 0; border: 0; border-top: 1px solid rgba(239, 194, 138, 0.32); border-radius: 0; background: none; text-align: left; }
+.gallery-cta::before { display: none; }
+.gallery-cta h2 { margin: 0 0 1rem; }
+.gallery-cta > p { margin-left: 0 !important; }
+.gallery-cta__actions { justify-content: flex-start; }
+@media (hover: hover) and (pointer: fine) {
+  .roof-card:hover, .hello-tile:hover { border-color: rgba(239, 194, 138, 0.32); background: none; transform: none; }
+  .hello-tile:hover .hello-tile__value { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+}
+@media (max-width: 56.25rem) {
+  .roof .container, .hello .container, .roof-card, .hello-tile { grid-template-columns: minmax(0, 1fr); }
+  .roof-card h3 { grid-row: auto; }
+}
+.visit-row { min-height: 0; padding-left: 0; }

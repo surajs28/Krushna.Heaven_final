@@ -63,6 +63,13 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 - Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
 - Scoop images remain illustrative and are small (about 400 px). One real, dark, side-lit photograph per family is wanted, Fruit fresh first because its current image shows chocolate scoops.
 
+### Fewer template habits across the site — 30 December 2026 (local, awaiting approval)
+
+- The panna cotta and brownie photos carry an AI-generator star mark, so they are off every page until the client supplies real ones. Do not crop the mark off and reuse them. Ask where the gelato cup photo came from too. Gallery and reel now show nine photos; remaining photo IDs are unchanged.
+- Headings are plain ivory and mostly plain words. Small capital labels above headings are gone.
+- Visit: the icon cards became plain rows. Our story: the number row, giant chapter numbers and glowing line are gone. Closing panels are no longer boxed.
+- Our story, Visit and Gallery open on three different café photos.
+
 ### Homepage visit section redesigned — 30 December 2026
 
 The user said the glass card “looks AI generated”. The café photo now fills one side at full brightness; the hours, address and phones are plain type on solid wine beside it. No floating card, icon list, gradient headline or status dot here. Email stays on the Visit page. Avoid that template look elsewhere too.

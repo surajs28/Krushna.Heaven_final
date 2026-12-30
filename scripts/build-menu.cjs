@@ -28,7 +28,7 @@ const chapterArt = {
   brews: {accent: '#5fb7ae', note: 'pour, sip, stay a while', mark: 'cappuccino',
     banner: {src: `${G}08-signature-coffee.webp`, srcset: `${G}responsive/08-signature-coffee-800.webp 800w, ${G}08-signature-coffee.webp 1600w`, w: 1600, h: 900, alt: 'Latte art on a wooden tray beside coffee beans', caption: 'A moment for coffee', position: 'center 50%'}},
   waffles: {accent: '#e8b64c', note: 'leave room for something sweet', mark: 'stick-waffle',
-    banner: {src: `${G}01-brownie-gelato.webp`, srcset: `${G}responsive/01-brownie-gelato-480.webp 480w, ${G}01-brownie-gelato.webp 768w`, w: 768, h: 1024, alt: 'Chocolate brownie with a scoop of vanilla gelato', caption: 'Brownie with gelato', position: 'center 62%'}},
+    banner: {src: `${G}10-chocolate-sundae.webp`, srcset: `${G}responsive/10-chocolate-sundae-800.webp 800w, ${G}10-chocolate-sundae.webp 900w`, w: 900, h: 1600, alt: 'Chocolate sundae with sauce, nuts and a wafer in a glass bowl', caption: 'Something sweet', position: 'center 48%'}},
   savoury: {accent: '#f2a65a', note: 'for the whole table', mark: 'burger',
     banner: {src: `${G}09-croissant-savoury-bite.webp`, srcset: `${G}responsive/09-croissant-savoury-bite-800.webp 800w, ${G}09-croissant-savoury-bite.webp 1600w`, w: 1600, h: 899, alt: 'Filled croissant sandwich with fries and two dips', caption: 'Croissant sandwich with fries', position: 'center 55%'}},
 };
@@ -53,8 +53,6 @@ const suites = {
   waffles: [['Waffles & pancakes', ['waffle-selection', 'stick-waffles', 'make-your-own-waffle', 'pancakes-mini']], ['Signature desserts', ['desserts']]],
 };
 const featurePhotos = {
-  'Blueberry Panna Cotta': [`${G}responsive/07-blueberry-panna-cotta-480.webp`, 'Blueberry panna cotta on a pale green plate'],
-  'Chocolate Brownie with Ice-cream': [`${G}responsive/01-brownie-gelato-480.webp`, 'Chocolate brownie topped with a scoop of gelato'],
   'The Gourd-Gée Tiramisu': [`${ART}gourd-gee-tiramisu.webp`, 'The Gourd-Gée Tiramisu in a glass tumbler with espresso being poured'],
 };
 
@@ -178,7 +176,6 @@ const gelatoStory = `
     <section class="gelato-story" aria-labelledby="gelato-story-title" data-carte-alias="gelato">
       <div class="container gelato-story__inner">
         <div class="gelato-story__lead">
-          <p class="eyebrow-line">The story of gelato</p>
           <h2 id="gelato-story-title"><em class="glow-text">Gelato</em> is Italian for “frozen”.</h2>
         </div>
         <div class="gelato-lingo">
@@ -208,7 +205,6 @@ const main = `<main id="main" class="carte">
       <div class="carte-hero__inner container">
         <div class="carte-hero__copy">
           <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">The menu</span></nav>
-          <p class="eyebrow-line">Five chapters · ${allMenuItems.length} dishes</p>
           <h1 id="menu-title">The <em class="glow-text">menu.</em></h1>
           <p class="carte-hero__lede">Every craving has its own chapter. Gelato, sourdough pizza, brews, waffles and savoury plates, all made for sharing.</p>
           <div class="carte-hero__actions">
@@ -253,8 +249,7 @@ const main = `<main id="main" class="carte">
           <p>For ingredient or allergy questions, please speak to our team before ordering.</p>
         </div>
         <div class="gallery-cta">
-          <p class="eyebrow-line eyebrow-line--center">Hungry yet?</p>
-          <h2>Bring your appetite. <em class="glow-text">We’ll bring the choices.</em></h2>
+          <h2>Ready when you are</h2>
           <p>Come by for a scoop, a slice or a long evening with everyone you love.</p>
           <div class="gallery-cta__actions"><a class="button" href="visit.html">Plan your visit <i data-lucide="arrow-right"></i></a><a class="button button--ghost" href="${PDF}" download>Download the menu</a></div>
         </div>
