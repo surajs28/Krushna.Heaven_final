@@ -19,6 +19,10 @@
     }
   ],
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/menu", "destination": "/menu.html", "permanent": true },
+    { "source": "/contact", "destination": "/visit.html", "permanent": true },
+    { "source": "/assets/Menu_0111-BgbqR93O.pdf", "destination": "/assets/krushna/krushnas-heaven-menu.pdf", "permanent": true },
+    { "source": "/assets/Broacher-BzZ-DKKP.pdf", "destination": "/assets/krushna/krushnas-heaven-menu.pdf", "permanent": true }
   ]
 }

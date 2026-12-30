@@ -133,7 +133,10 @@ test('Sitemap and crawler instructions agree with canonicals, without speculativ
   assert.ok(read('public/robots.txt').includes(`Sitemap: ${config.origin}/sitemap.xml`));
   const vercel = JSON.parse(read('vercel.json'));
   assert.equal(vercel.outputDirectory, 'public');
-  assert.deepEqual(vercel.redirects, [{source: '/index.html', destination: '/', permanent: true}]);
+  // The last four keep links to the café's previous website working after the domain moves here.
+  const pages = vercel.redirects.filter((redirect) => !redirect.has);
+  assert.deepEqual(pages, [{source: '/index.html', destination: '/', permanent: true}, {source: '/menu', destination: '/menu.html', permanent: true}, {source: '/contact', destination: '/visit.html', permanent: true}, {source: '/assets/Menu_0111-BgbqR93O.pdf', destination: '/assets/krushna/krushnas-heaven-menu.pdf', permanent: true}, {source: '/assets/Broacher-BzZ-DKKP.pdf', destination: '/assets/krushna/krushnas-heaven-menu.pdf', permanent: true}]);
+  for (const {destination} of pages) assert.ok(destination === '/' || fs.existsSync(path.join(root, 'public', destination)), destination);
 });
 
 test('SEO generation is repeatable and preserves visible page bodies', () => {
