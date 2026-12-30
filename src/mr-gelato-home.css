@@ -385,21 +385,45 @@ body.page-home--gelato .home-menu-trigger > .menu-lines { display: inline-block;
   .flavour-room.is-ready .flavour-room__copy > * { opacity: 0; transition: opacity .45s ease; }
   .flavour-room.is-ready .is-on .flavour-room__copy > * { opacity: 1; transition-delay: .15s; }
 }
-/* Phones with browser bars showing: keep the logo, flavours and the whole line on one screen. */
-@media (max-width: 40rem) and (max-height: 52.5rem) {
-  .flavour-room__inner { padding-block: 5rem .5rem; }
-  .flavour-room__scoop img { height: min(62vw, 28svh); }
-  .flavour-room__names { margin: .5rem 0 .7rem; gap: .05rem; }
-  .flavour-room__line { margin-top: .15rem; }
-  .flavour-room__track img { width: 2.8rem; }
+/* Phones: the laptop scene stood upright. Logo, scoop in its own light, one-line name, a short list, the line. */
+@media (max-width: 40rem) {
+  .flavour-room__light--chocolate { background: radial-gradient(circle at 50% 31%, #a3582f 0%, #5d2a17 30%, #2c120b 64%, #1a0a08 100%); }
+  .flavour-room__light--fruit { background: radial-gradient(circle at 50% 31%, #c22c62 0%, #7c1340 30%, #3a0820 64%, #1f0712 100%); }
+  .flavour-room__light--cream { background: radial-gradient(circle at 50% 31%, #b89a78 0%, #755844 30%, #382622 64%, #1f1214 100%); }
+  .flavour-room__light--premium { background: radial-gradient(circle at 50% 31%, #b8701c 0%, #70400f 30%, #331b0b 64%, #1c0e0a 100%); }
+  .flavour-room__inner { padding-block: 5rem .6rem; }
+  .flavour-room__mark { width: clamp(3.4rem, 9.5svh, 5rem); justify-self: center; }
+  .flavour-room__scoop { width: 100%; margin: .5rem 0 .7rem; }
+  .flavour-room__scoop img { height: clamp(9.5rem, 29svh, 18rem); filter: drop-shadow(0 1.2rem 1.2rem rgba(0, 0, 0, .4)); }
+  .flavour-room__copy h3 { font-size: clamp(1.7rem, 9.5vw, 3.4rem); line-height: 1.05; text-align: center; white-space: nowrap; }
+  .flavour-room__copy h3 br { display: none; }
+  .flavour-room__names { gap: 0; margin: .5rem 0 .9rem; }
+  .flavour-room__names li { padding-block: .3rem; }
+  .flavour-room__names li + li { border-top: 1px solid rgba(239, 194, 138, .22); }
+  .flavour-room__name { font-size: clamp(1.1rem, 4.9vw, 1.4rem); }
+  .flavour-room__copy .button { justify-self: center; }
+  .flavour-room__line { margin-top: .7rem; }
+  .flavour-room__track img { width: 2.6rem; }
   .flavour-room__stops button { min-height: 3.6rem; padding: .7rem .25rem .2rem; }
   .flavour-room__note { margin-top: .15rem; }
 }
-@media (max-width: 40rem) and (max-height: 44rem) {
-  .flavour-room__scoop img { height: 26svh; }
-  .flavour-room__copy h3 { font-size: clamp(2.3rem, 6.9svh, 3.2rem); }
+/* Browser bars showing: three flavours and tighter spacing keep the whole line on one screen. */
+@media (max-width: 40rem) and (max-height: 50rem) {
+  .flavour-room__inner { padding-block: 4.85rem .3rem; }
+  .flavour-room__mark { width: clamp(3.1rem, 8.5svh, 4.4rem); }
+  .flavour-room__scoop { margin: .3rem 0 .5rem; }
+  .flavour-room__scoop img { height: 25.5svh; }
+  .flavour-room__names { margin: .3rem 0 .6rem; }
+  .flavour-room__names li { padding-block: .2rem; }
   .flavour-room__names li:nth-child(4) { display: none; }
-  .flavour-room__track img { width: 2.5rem; }
+  .flavour-room__line { margin-top: .2rem; }
+  .flavour-room__track img { width: 2.3rem; }
+  .flavour-room__stops button { min-height: 3.3rem; padding-bottom: 0; }
+}
+@media (max-width: 40rem) and (max-height: 39rem) {
+  .flavour-room__scoop img { height: 21svh; }
+  .flavour-room__names li:nth-child(3) { display: none; }
+  .flavour-room__name { font-size: 1.05rem; }
 }
 /* The menu briefly keeps the room's colour when a visitor arrives from it. */
 .room-glow { position: fixed; inset: 0; z-index: 900; opacity: 1; pointer-events: none; }

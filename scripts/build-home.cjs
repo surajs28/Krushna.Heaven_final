@@ -41,7 +41,7 @@ const panels = families.map((family, i) => {
   return `
           <article class="flavour-room__panel${i === opening ? ' is-on' : ''}" data-room-panel>
             <div class="flavour-room__copy">
-              <h3>${escape(words[0])}<br />${escape(words.slice(1).join(' '))}</h3>
+              <h3>${escape(words[0])} <br />${escape(words.slice(1).join(' '))}</h3>
               <p>${descriptions[i]}</p>
               <a class="button" href="menu.html#${family.id}" data-room-link="${tones[i]}">See all ${family.items.length} flavours</a>
             </div>
