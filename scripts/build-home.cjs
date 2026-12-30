@@ -25,8 +25,8 @@ const featured = [
   ['Pistachio', 'Whisky N Cream', 'Yoghurt Wild Berry', 'Ferrero Rocher', 'Tiramisu'],
 ];
 const tierTags = {'Classics': 'Classic', 'Most Loved': 'Most loved', 'Premium Picks': 'Premium pick'};
-// The room opens on Fruit fresh, the approved first mood.
-const opening = 1;
+// The room opens on the first stop, so the line reads left to right.
+const opening = 0;
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const flavourList = (family, i) => featured[i].map(name => {
   const flavour = family.items.find(item => item.name === name);
