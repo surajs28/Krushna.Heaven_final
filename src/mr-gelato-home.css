@@ -282,7 +282,6 @@ body.page-home--gelato .home-menu-trigger > .menu-lines { display: inline-block;
 .flavour-room__names li { display: grid; gap: .15rem; }
 .flavour-room__name { font: 400 clamp(1.45rem, 2.2vw, 2rem)/1.15 var(--display); letter-spacing: -.02em; }
 .flavour-room__tag { color: #efc28a; font-size: .94rem; }
-.flavour-room__note { justify-self: end; margin: .4rem 0 0; color: #d8bdc4; font-size: .85rem; }
 
 .flavour-room__line { position: relative; margin-top: clamp(.4rem, 2svh, 1.5rem); }
 .flavour-room__line[hidden] { display: none; }
@@ -330,7 +329,6 @@ body.page-home--gelato .home-menu-trigger > .menu-lines { display: inline-block;
   .flavour-room__line { margin-top: 0; }
   .flavour-room__track img { width: 2.9rem; }
   .flavour-room__stops button { min-height: 4rem; padding-top: .8rem; }
-  .flavour-room__note { margin-top: 0; }
 }
 
 /* Enhanced: the panels share one stage and change places. */
@@ -381,7 +379,6 @@ body.page-home--gelato .home-menu-trigger > .menu-lines { display: inline-block;
   .flavour-room__stop-name > span { display: none; }
   .flavour-room__stop-count { font-size: .84rem; }
   .flavour-room__stops button { min-height: 4rem; padding-top: .8rem; }
-  .flavour-room__note { justify-self: center; font-size: .8rem; }
   .flavour-room.is-ready .flavour-room__copy > * { opacity: 0; transition: opacity .45s ease; }
   .flavour-room.is-ready .is-on .flavour-room__copy > * { opacity: 1; transition-delay: .15s; }
 }
@@ -407,7 +404,6 @@ body.page-home--gelato .home-menu-trigger > .menu-lines { display: inline-block;
   .flavour-room__line { margin-top: .7rem; }
   .flavour-room__track img { width: 2.6rem; }
   .flavour-room__stops button { min-height: 3.6rem; padding: .7rem .25rem .2rem; }
-  .flavour-room__note { margin-top: .15rem; }
 }
 /* Browser bars showing: three flavours and tighter spacing keep the whole line on one screen. */
 @media (max-width: 40rem) and (max-height: 50rem) {

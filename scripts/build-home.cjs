@@ -63,7 +63,6 @@ const room = `
           <div class="flavour-room__track" aria-hidden="true"><img src="assets/mr-gelato/signature-cart.webp" alt="" width="150" height="200" loading="lazy" decoding="async" /></div>
           <div class="flavour-room__stops" role="group" aria-label="Choose a flavour family">${stops}</div>
         </div>
-        <p class="flavour-room__note">Serving images are illustrative.</p>
       </div>
       <script>
         // Show one room before the first paint, so the stacked no-script version never flashes.
