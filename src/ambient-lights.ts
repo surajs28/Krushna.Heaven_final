@@ -72,7 +72,9 @@ export const mountAmbientLights = (host: HTMLElement, reducedMotion: MediaQueryL
 
   const draw = (time: number) => {
     const seconds = time / 1000;
-    context.clearRect(0, 0, width, height);
+    // The canvas can be up to half a pixel larger than the page size at 125% or 110%
+    // zoom. Clear past the edge, or old lights build up there as a dashed line.
+    context.clearRect(0, 0, width + 1, height + 1);
     pointer.x += (pointer.targetX - pointer.x) * 0.1;
     pointer.y += (pointer.targetY - pointer.y) * 0.1;
     const wrap = height + 24;
