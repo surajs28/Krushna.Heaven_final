@@ -6816,6 +6816,7 @@ body.page-visit {
 
 /* Fewer template habits (30 December 2026): plain ivory headings, no icon boxes, no floating panels. */
 .glow-text { background: none; color: inherit; -webkit-text-fill-color: currentColor; font-style: normal; font-weight: inherit; }
+.dna-experience__header h2 em { background: none; color: inherit; -webkit-text-fill-color: currentColor; font-style: normal; font-weight: inherit; }
 .carte-hero .glow-text, .lost .glow-text { font-style: italic; }
 :is(.gallery-reel, .menu-explore, .dish-stories, .feast, .home-story__copy, .visit-info, .arrive, .roof, .hello, .reviews, .gallery-cta) h2 { margin-top: 0; font-weight: 460; }
 .chapter__no, .story-chapters__thread { display: none; }
