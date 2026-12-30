@@ -262,8 +262,6 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
   const dnaCopy = dnaSection.querySelector<HTMLElement>("[data-dna-copy]");
   const dnaLink = dnaSection.querySelector<HTMLAnchorElement>("[data-dna-link]");
   const dnaLinkLabel = dnaSection.querySelector<HTMLElement>("[data-dna-link-label]");
-  const dnaMotion = dnaSection.querySelector<HTMLButtonElement>("[data-dna-motion]");
-  const dnaMotionLabel = dnaSection.querySelector<HTMLElement>("[data-dna-motion-label]");
   const dnaSteps = Array.from(dnaSection.querySelectorAll<HTMLButtonElement>("[data-dna-step]"));
   const metaNodes = [dnaCount, dnaTitle, dnaCopy, dnaLink].filter(
     (node): node is HTMLElement => Boolean(node),
@@ -279,7 +277,6 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
   const total = dnaCards.length;
   const wrapIndex = (value: number) => ((value % total) + total) % total;
   const dnaDesktop = window.matchMedia("(min-width: 56.25rem)");
-  let rotationPaused = false;
   // Rebuilding the scene must not re-hide a heading the visitor has already seen.
   let dnaHeaderShown = false;
   let teardown = () => {};
@@ -295,7 +292,6 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
     const { signal } = controller;
     // Desktop scroll already drives the orbit; a timer moving it too fights the reader.
     const scrollDriven = dnaDesktop.matches;
-    if (dnaMotion) dnaMotion.hidden = scrollDriven;
     const state = { position: 0 };
     let activeIndex = -1;
     let positionTween: ReturnType<typeof gsap.to> | null = null;
@@ -333,7 +329,7 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
       manualOffset = state.position - scrollPosition;
       dnaStage.classList.remove("is-moving");
     };
-    const canRotate = () => !scrollDriven && sectionVisible && !rotationPaused && !document.hidden &&
+    const canRotate = () => !scrollDriven && sectionVisible && !document.hidden &&
       !menuOpen && !dragging && !interacting && !scrolling && !keyboardFocus && !readingCopy;
     const scheduleAuto = () => {
       cancelAuto();
@@ -363,12 +359,6 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
       syncVideos();
       if (canRotate()) scheduleAuto();
       else cancelAuto(true);
-    };
-    const syncMotionLabel = () => {
-      dnaMotion?.setAttribute("aria-pressed", String(rotationPaused));
-      dnaMotion?.setAttribute("aria-label", rotationPaused
-        ? "Resume automatic carousel rotation" : "Pause automatic carousel rotation");
-      if (dnaMotionLabel) dnaMotionLabel.textContent = rotationPaused ? "Resume" : "Pause";
     };
     const syncVideos = () => {
       dnaItems.forEach((item, index) => {
@@ -573,16 +563,6 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
       );
     });
 
-    dnaMotion?.addEventListener("click", () => {
-      rotationPaused = !rotationPaused;
-      // Explicit Resume is allowed to restart even while its button has focus.
-      if (!rotationPaused) {
-        keyboardFocus = false;
-        manualUntil = 0;
-      }
-      syncMotionLabel();
-      syncMotion();
-    }, { signal });
     dnaSteps.forEach((step, index) => {
       step.addEventListener("click", () => moveToIndex(index), { signal });
     });
@@ -784,7 +764,6 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
     dnaStage.classList.add("is-ready");
     sceneWidthPx = dnaStage.clientWidth;
     render(false);
-    syncMotionLabel();
 
     // Breakpoint/pin teardown and browser resizing can settle after the resize
     // event. Measure the actual stage, so phone cards never keep a desktop orbit.
@@ -827,7 +806,6 @@ if (dnaSection && dnaPin && dnaStage && dnaCards.length > 1) {
       headerTween?.scrollTrigger?.kill();
       headerTween?.kill();
       if (dnaHeader) gsap.set(dnaHeader.children, { clearProps: "opacity,visibility,transform" });
-      if (dnaMotion) dnaMotion.hidden = false;
       positionTween?.kill();
       metaTimeline?.kill();
       gsap.killTweensOf(state);

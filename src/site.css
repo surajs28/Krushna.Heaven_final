@@ -1095,28 +1095,6 @@ html.menu-is-open .page-home .site-header .brand {
   pointer-events: auto;
 }
 
-.dna-carousel__motion {
-  display: grid;
-  min-width: 4.5rem;
-  min-height: 2.75rem;
-  place-items: center;
-  padding: 0.5rem 0.65rem;
-  border: 0;
-  border-radius: 0.35rem;
-  background: transparent;
-  color: #d9bec1;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: transform 140ms var(--ease-out), color 180ms var(--ease-out), background-color 180ms var(--ease-out);
-}
-
-.dna-carousel__motion:active {
-  transform: scale(0.96);
-}
-
 .dna-carousel__steps {
   display: flex;
   align-items: center;
@@ -2975,11 +2953,6 @@ body.gallery-viewer-open {
     border-color: rgba(255, 248, 237, 0.64);
   }
 
-  .dna-carousel__motion:hover {
-    color: var(--ivory);
-    background: rgba(255, 248, 237, 0.07);
-  }
-
   .dna-carousel__link:hover svg {
     transform: translateX(0.22rem);
   }
@@ -3119,10 +3092,6 @@ body.gallery-viewer-open {
     justify-content: space-between;
   }
 
-  .dna-carousel__motion {
-    flex-shrink: 0;
-  }
-
   .dna-carousel__steps {
     flex: 1;
     min-width: 0;
@@ -3201,7 +3170,6 @@ body.gallery-viewer-open {
   .dna-carousel__meta { flex-direction: column; align-items: stretch; }
   .dna-carousel__navigation { justify-content: space-between; }
   .dna-carousel__navigation { gap: 0.35rem; }
-  .dna-carousel__motion { min-width: 3.5rem; padding-inline: 0.25rem; letter-spacing: 0.04em; }
   .dna-carousel__steps { flex: 0 1 auto; justify-content: flex-start; gap: 0; }
   .dna-carousel__steps button { width: 2.75rem; }
   .dna-carousel__copy p { min-height: 2.85em; }
@@ -3249,11 +3217,6 @@ body.gallery-viewer-open {
 
 .dna-carousel.is-ready .dna-card:not([aria-current="true"]) .dna-card__name {
   opacity: 0;
-}
-
-/* F19: desktop is scroll-driven, so the pause control is hidden there. */
-.dna-carousel__motion[hidden] {
-  display: none;
 }
 
 @media (min-width: 56.3rem) {
