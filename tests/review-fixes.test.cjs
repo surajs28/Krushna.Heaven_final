@@ -65,3 +65,9 @@ test('Both footer social links use the aligned icon style on every page', () => 
     assert.equal((read(`public/${page}.html`).match(/class="footer-social"/g) || []).length, 2, page);
   }
 });
+
+test('The menu asks guests to mention allergies before the first price', () => {
+  const html = read('public/menu.html');
+  const line = html.indexOf('Please tell our team before you order.');
+  assert.ok(line > 0 && line < html.indexOf('₹'));
+});

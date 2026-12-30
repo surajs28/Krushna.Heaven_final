@@ -63,6 +63,10 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 - Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
 - Scoop images remain illustrative and are small (about 400 px). One real, dark, side-lit photograph per family is wanted, Fruit fresh first because its current image shows chocolate scoops.
 
+### Allergy line on the menu — 30 December 2026 (local, awaiting approval)
+
+- One line under the menu page's opening buttons asks guests to tell the team about allergies before ordering. It names no allergens, because the client has not supplied an allergen list.
+
 ### Footer social links lined up — 30 December 2026 (approved and published)
 
 - Instagram and Facebook icons share one size and sit level with their words on every page (`.footer-social`). On phones and tablets the footer now lines up with the page instead of being indented twice.
@@ -149,7 +153,7 @@ The preserved local preview is `../Krushna.Heaven_local-preview/`, served at `ht
 
 SEO configuration is `../Krushna.Heaven_local-preview/src/site/seo.json`; generation is handled by `scripts/build-seo.cjs` during the build. The canonical origin is configured as `https://krushna-heaven-final.vercel.app`. The Vercel configuration builds static output and redirects /index.html to the root. This configuration is now deployed.
 
-The build and all 62 tests pass (38 at the earlier release, plus twenty-four added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
+The build and all 63 tests pass (38 at the earlier release, plus twenty-five added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
 
 ### What remains
 

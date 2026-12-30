@@ -211,6 +211,7 @@ const main = `<main id="main" class="carte">
             <a class="button" href="#gelato">Start with gelato <i data-lucide="arrow-down"></i></a>
             <a class="button button--ghost" href="${PDF}" download>Download the menu <span class="button__meta">PDF · ${pdfSize}</span></a>
           </div>
+          <p class="carte-hero__allergy"><strong>Have an allergy?</strong> Please tell our team before you order.</p>
         </div>
         <div class="carte-hero__art" aria-hidden="true">
           <img class="carte-hero__feather" src="${ART}peacock-feather.webp" alt="" />

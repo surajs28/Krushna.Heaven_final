@@ -6884,3 +6884,7 @@ body.page-visit {
 .footer-column .footer-social { display: flex; width: fit-content; align-items: center; gap: 0.6rem; }
 .footer-social svg { width: 1.2rem; height: 1.2rem; flex: none; }
 @media (max-width: 56.25rem) { .site-footer { padding-inline: 0; } }
+
+/* Allergy line, on the first screen of the menu. */
+.carte-hero__allergy { width: fit-content; margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(239, 194, 138, 0.35); color: rgba(255, 248, 237, 0.86); font-size: 1rem; line-height: 1.5; }
+.carte-hero__allergy strong { color: #efc28a; }
