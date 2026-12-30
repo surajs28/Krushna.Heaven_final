@@ -45,6 +45,8 @@ function metadata(page, images) {
     `  <meta name="description" content="${escape(page.description)}" />`,
     '  <meta name="robots" content="index, follow, max-image-preview:large" />',
     `  <link rel="canonical" href="${canonical}" />`,
+    // Paste the code from Google Search Console into seo.json; nothing is written while it is empty.
+    ...(config.googleVerification && page.path === '/' ? [`  <meta name="google-site-verification" content="${escape(config.googleVerification)}" />`] : []),
   ];
   const properties = {
     'og:type': 'website', 'og:locale': 'en_IN', 'og:site_name': config.name,
@@ -86,7 +88,7 @@ function update(file, page) {
   let head = html.slice(0, end).replace(/\r\n/g, '\n');
   head = head.replace(/\s*<!-- SEO:START[\s\S]*?<!-- SEO:END -->/g, '')
     .replace(/\s*<title>[\s\S]*?<\/title>/gi, '')
-    .replace(/\s*<meta\s+(?:name|property)="(?:description|robots|og:[^"]+|twitter:[^"]+)"[^>]*>/gi, '')
+    .replace(/\s*<meta\s+(?:name|property)="(?:description|robots|google-site-verification|og:[^"]+|twitter:[^"]+)"[^>]*>/gi, '')
     .replace(/\s*<link\s+rel="canonical"[^>]*>/gi, '')
     .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   const images = contentImages(html);

@@ -4,7 +4,7 @@ const fs = require('node:fs');
 
 // Contact facts approved on 17 October 2026 (old krushnasheaven.com + final menu).
 const PAGES = ['index', 'menu', 'gallery', 'story', 'visit'].map((name) => `public/${name}.html`);
-const FACEBOOK = 'https://www.facebook.com/share/1NuEDB7wnS/';
+const FACEBOOK = 'https://www.facebook.com/people/Krushnas-Heaven/61589062858721/';
 
 test('Every footer carries the full address, daily hours, +91 phone and both social links', () => {
   for (const page of PAGES) {

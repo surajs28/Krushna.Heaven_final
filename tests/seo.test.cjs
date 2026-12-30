@@ -147,3 +147,15 @@ test('SEO generation is repeatable and preserves visible page bodies', () => {
     assert.equal(body(read('public/'+page.file)), body(previous), page.file+' body changed');
   }
 });
+
+test('Local search data carries the map pin, the lasting Facebook page and both area spellings', () => {
+  for (const page of pages) {
+    const data = schema(page.html)[0];
+    assert.deepEqual(data.geo, {'@type': 'GeoCoordinates', latitude: 18.4974787, longitude: 73.9004891});
+    assert.doesNotMatch(page.html, /facebook\.com\/share\//);
+  }
+  for (const file of ['index.html', 'visit.html']) {
+    const main = read(`public/${file}`).match(/<main[\s\S]*<\/main>/)[0];
+    assert.match(main, /Wanowrie \(Wanwadi\)/, file);
+  }
+});
