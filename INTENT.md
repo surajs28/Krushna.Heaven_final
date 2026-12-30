@@ -63,7 +63,7 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 - Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
 - Scoop images remain illustrative and are small (about 400 px). One real, dark, side-lit photograph per family is wanted, Fruit fresh first because its current image shows chocolate scoops.
 
-### Flavour Room on phones follows the laptop scene — 30 December 2026 (local, awaiting approval)
+### Flavour Room on phones follows the laptop scene — 30 December 2026 (approved and published)
 
 - Phones up to 40rem wide: logo, scoop and family name are centred, the light sits behind the scoop, the name is on one line and never touches the photo, and the flavours are a ruled list.
 - Short screens show three flavours, very short ones two, so the whole line stays on one screen. Laptop and tablet layouts are unchanged.
