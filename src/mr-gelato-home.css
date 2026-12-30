@@ -233,6 +233,8 @@ body.page-home--gelato .home-menu-trigger > .menu-lines { display: inline-block;
   background: #300c18;
   color: var(--ivory);
 }
+/* The room already leaves space for the header, so links land on its top edge. */
+.flavour-room[id] { scroll-margin-top: 0; }
 .flavour-room__lights { position: absolute; inset: 0; z-index: -1; }
 /* Soft joins with the hero above and the night carousel below. */
 .flavour-room__lights::after {
