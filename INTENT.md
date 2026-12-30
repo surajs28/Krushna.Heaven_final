@@ -57,7 +57,7 @@ Questions for the owner: more real gelato photographs; whether the pink gelato c
 The user approved the mockup, reviewed a working local preview, and authorised publishing it.
 
 - It replaces the four “Find your favourite” cards on the homepage and keeps the `#mr-gelato` anchor. The hero film, DNA carousel, menu and other pages are unchanged.
-- One family fills the section at a time: cocoa, berry, warm ivory or amber light, one large scoop, five real flavour names (four on phones and short laptops) and one menu link. It opens on Chocolate classics, the first stop, so the line reads left to right (changed from Fruit fresh at the user's request).
+- One family fills the section at a time: cocoa, berry, warm ivory or amber light, one large scoop, five real flavour names (four on phones and short laptops) and one menu link. It opens on Chocolate classics, the first stop, so the line reads left to right (changed from Fruit fresh at the user's request). On phones with the browser bars showing, the logo, flavours, button and whole line fit one screen (from about 360 × 640 visible); shorter ones scroll a little and list three names.
 - The cart from the supplied Mr Gelato logo is the selector. It rolls along an amber line to the chosen family. It is cropped from the supplied artwork, not redrawn. No WebGL, autoplay or scroll-holding is used.
 - Names and tags come from the catalogue at build time; the build stops if a name leaves its family. Without JavaScript the families stack. Reduced motion changes rooms instantly.
 - Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
