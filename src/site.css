@@ -3516,7 +3516,10 @@ html.menu-is-open .site-header .header-actions > :not([data-menu-trigger]) {
 
 .glow-text,
 .dna-experience__header h2 em {
-  padding-right: 0.06em;
+  /* Pad every wrapped line, or the gradient clips the last letter of each one. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-right: 0.14em;
   background: linear-gradient(110deg, #f0749d 0%, #ffc6d6 46%, #ecb67a 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -5981,14 +5984,16 @@ body.page-visit {
 }
 
 .visit-row {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  gap: 1rem;
-  padding: 1.15rem 0;
+  position: relative;
+  min-height: 5.3rem;
+  padding: 1.15rem 0 1.15rem 4rem;
   border-top: 1px solid rgba(255, 248, 237, 0.1);
 }
 
 .visit-row__icon {
+  position: absolute;
+  top: 1.15rem;
+  left: 0;
   display: grid;
   width: 3rem;
   height: 3rem;

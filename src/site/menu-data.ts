@@ -37,7 +37,10 @@ const badges: Record<string, string> = {
   'Yoghurt Wild Berry': "Chef’s special", 'Mango Alphonso': 'Must try', 'Belgian Chocolate': 'Bestseller',
   'Whisky N Cream': "Chef’s special", 'Pistachio': 'Must try',
 };
-const cleanDescription = (value = '') => value.replace(/^\(|\)$/g, '').replace(/Geltos|Gelto/g, 'Gelato').replace(/Browine/g, 'Brownie').trim();
+const cleanDescription = (value = '') => value.replace(/^\(|\)$/g, '').replace(/Geltos|Gelto/g, 'Gelato').replace(/Browine/g, 'Brownie')
+  // Printed-menu slips: a stray bracket and three misspellings.
+  .replace(/\)\s*Choose Any One Item$/, '. Choose any one.').replace('Boconchinni', 'Bocconcini')
+  .replace('Lacha Onion', 'Laccha Onion').replace('homemade made sauces', 'homemade sauces').trim();
 // Page 11 has fuller descriptions than the historical website extraction.
 const descriptions: Record<string,string> = {
   'Classic Tiramisu': 'The ultimate Italian comfort dessert—light, creamy, and deeply flavorful. Ingredients: Espresso-soaked savoiardi (Ladyfingers), whipped mascarpone cream, premium cocoa powder dusting.',

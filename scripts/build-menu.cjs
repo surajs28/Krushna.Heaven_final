@@ -232,7 +232,7 @@ const main = `<main id="main" class="carte">
     <div class="carte-nav" data-carte-nav>
       <div class="carte-nav__bar container">
         <nav class="carte-nav__links" aria-label="Menu chapters" data-carte-links>${menuChapters.map((c) => `<a href="#${c.id}" data-carte-link="${c.id}">${esc(c.short)}</a>`).join('')}<span class="carte-nav__indicator" aria-hidden="true"></span></nav>
-        <button class="carte-nav__search" type="button" aria-expanded="false" aria-controls="carte-search" data-carte-search-toggle hidden><i data-lucide="search"></i><span>Search</span></button>
+        <button class="carte-nav__search" type="button" aria-expanded="false" aria-controls="carte-search" data-carte-search-toggle aria-label="Search the menu" hidden><i data-lucide="search"></i><span>Search</span></button>
       </div>
       <div class="carte-search container" id="carte-search" data-carte-search hidden>
         <label class="sr-only" for="carte-search-input">Search the menu</label>

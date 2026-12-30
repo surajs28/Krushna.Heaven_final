@@ -94,7 +94,10 @@ if (toggle && panel && input && statusLine && empty && catalogue) {
   const tiers = Array.from(catalogue.querySelectorAll<HTMLElement>("[data-flavour-tier]"));
   const suites = Array.from(catalogue.querySelectorAll<HTMLElement>(".carte-suite"));
   const normalise = (value: string) => value.normalize("NFD").replace(/[̀-ͯ]/g, "")
-    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
+    // Common spellings of the same thing find each other.
+    .replace(/\b(litchi|lychee|lichee)\b/g, "lichi").replace(/\bsitaphal\b/g, "sitafal")
+    .replace(/\byoghurt\b/g, "yogurt").replace(/\bfaluda\b/g, "falooda");
   const index = new Map(items.map((item) => [item, normalise(item.dataset.search ?? item.textContent ?? "")]));
   const hasVisibleItem = (element: Element) => element.querySelector("[data-menu-item]:not([hidden])") !== null;
   let announce = 0;

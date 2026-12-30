@@ -40,8 +40,8 @@ test('Live reviews keep the reviewer\'s words, paragraphs and line breaks', () =
 
 test('The published reviews match the Google listing details', () => {
   if (data.status !== 'live') return;
-  assert.equal(data.rating, 4.7);
-  assert.equal(data.count, 106);
+  assert.equal(data.rating, 4.6);
+  assert.equal(data.count, 109);
   assert.ok(data.reviews.length >= 3);
   data.reviews.forEach((review) => {
     assert.ok(review.text.trim().length > 20, 'review text present');

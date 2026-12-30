@@ -41,6 +41,17 @@ The user approved these seven changes after reviewing before/after mockups, and 
 
 Questions for the owner: more real gelato photographs; whether the pink gelato cup image is a real café photograph; whether every pizza is wood-fired and hand-stretched; and whether the site will move to krushnasheaven.com. Settle the domain before Search Console setup, because canonical URLs use the Vercel address.
 
+### Full site check and fixes — 30 December 2026
+
+- Section links from another page (such as story.html#chapter-4) now settle on the right section. Scroll-effect setup was cancelling the browser's jump on phones and some laptops. Visitor scrolling always wins.
+- Homepage chapter 1 is “The counter”, matching the Story page. Homepage dish prices carry the GST notice. The gallery uses “Wanowrie”.
+- Gradient headings no longer clip the last letter of a wrapped line. The Visit address keeps its spaces on phones, and its details use valid list markup.
+- The phone menu-search button is named for screen readers, and the navigation button's label contains its visible word. Search accepts common spellings such as lychee, sitaphal and yogurt.
+- Corrected menu text slips: a stray bracket on two waffles, Bocconcini, Laccha Onion and “homemade sauces”. No price changed; all 188 entries were compared by eye with the printed PDF.
+- Google rating updated from the live listing to 4.6 from 109 reviews (December 2026). The footer heart is on all five pages.
+- **Owner must confirm opening hours:** the site says 8:00 AM–1:30 AM daily, while the Google listing says 10 AM–2 AM daily. Not changed.
+- Owner should also check printed prices that look inconsistent: Coconut single (130), Pink Guava family (300), Rose Melody family (400), and the 650 large packs for Blueberry Cheesecake, Raspberry Cheesecake and Mango Alphonso.
+
 ### Design and motion decisions
 
 The implementation reuses the existing Fraunces/Karla typography, ivory text, wine/night backgrounds, raspberry actions and restrained amber details. The Qissa research informed photographic pacing, chapter storytelling, image reveals and scroll flow. The film player, DNA depth/orbit, gallery reel, viewer and chapter interactions were retained and refined.
@@ -61,7 +72,7 @@ The preserved local preview is `../Krushna.Heaven_local-preview/`, served at `ht
 
 SEO configuration is `../Krushna.Heaven_local-preview/src/site/seo.json`; generation is handled by `scripts/build-seo.cjs` during the build. The canonical origin is configured as `https://krushna-heaven-final.vercel.app`. The Vercel configuration builds static output and redirects /index.html to the root. This configuration is now deployed.
 
-The build and all 41 tests pass (38 at the earlier release, plus three added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
+The build and all 46 tests pass (38 at the earlier release, plus eight added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
 
 ### What remains
 

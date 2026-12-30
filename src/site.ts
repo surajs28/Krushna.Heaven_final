@@ -68,7 +68,7 @@ const setMenu = (open: boolean, restoreFocus = false) => {
 
   root.classList.toggle("menu-is-open", open);
   trigger.setAttribute("aria-expanded", String(open));
-  trigger.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  trigger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   overlay.setAttribute("aria-hidden", String(!open));
   overlay.toggleAttribute("inert", !open);
   menuBackground.forEach((element) => { element.inert = open; });
@@ -1234,6 +1234,29 @@ if (revealTargets.length && "IntersectionObserver" in window && !reducedMotion.m
   reducedMotion.addEventListener?.("change", () => {
     if (reducedMotion.matches) revealTargets.forEach((target) => target.classList.add("is-in"));
   });
+}
+
+// Links such as story.html#chapter-4: scroll-effect setup and late images can cancel or
+// misplace the browser's own jump, so settle on the section once the page has loaded.
+const arrival = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+const arrivalId = window.location.hash.slice(1);
+if (arrivalId && !/^photo-\d+$/.test(arrivalId) && (!arrival || arrival.type === "navigate")) {
+  let visitorMoved = false;
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) => {
+    window.addEventListener(type, () => { visitorMoved = true; }, { passive: true, once: true });
+  });
+  const settle = () => {
+    if (visitorMoved || window.location.hash.slice(1) !== arrivalId) return;
+    document.getElementById(arrivalId)?.scrollIntoView({ block: "start", behavior: "instant" as ScrollBehavior });
+  };
+  const settleAfterLoad = () => {
+    ScrollTrigger.refresh();
+    settle();
+    void document.fonts.ready.then(settle);
+    [150, 500, 1200].forEach((wait) => window.setTimeout(settle, wait));
+  };
+  if (document.readyState === "complete") settleAfterLoad();
+  else window.addEventListener("load", settleAfterLoad, { once: true });
 }
 
 root.dataset.ready = "true";
