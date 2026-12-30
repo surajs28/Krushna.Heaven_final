@@ -28,6 +28,6 @@ test('Badge hours match the written hours, and it is hidden until it knows the t
   for (const page of ['index', 'visit']) {
     const html = fs.readFileSync(`public/${page}.html`, 'utf8');
     assert.match(html, /8:00 AM – 1:30 AM/, page);
-    assert.equal((html.match(/data-open-now hidden><\/p>/g) || []).length, 1, page);
+    assert.equal((html.match(/data-open-now hidden><\/(?:p|span)>/g) || []).length, 1, page);
   }
 });

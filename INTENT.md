@@ -63,6 +63,10 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 - Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
 - Scoop images remain illustrative and are small (about 400 px). One real, dark, side-lit photograph per family is wanted, Fruit fresh first because its current image shows chocolate scoops.
 
+### Homepage visit section redesigned — 30 December 2026
+
+The user said the glass card “looks AI generated”. The café photo now fills one side at full brightness; the hours, address and phones are plain type on solid wine beside it. No floating card, icon list, gradient headline or status dot here. Email stays on the Visit page. Avoid that template look elsewhere too.
+
 ### Calmer reading sections and a page for wrong links — 30 December 2026
 
 - The drifting lights stay on the food carousel, photo gallery, the gallery page and the tops of the Menu, Our story and Visit pages. They are removed from reviews, visit details, story chapters and other reading sections.
