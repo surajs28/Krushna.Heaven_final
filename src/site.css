@@ -6878,3 +6878,9 @@ body.page-visit {
   }
   .menu-explore__media img { filter: none; }
 }
+
+/* Footer: both social icons share one size and sit level with their words; on phones and tablets the footer lines
+   up with the page above it instead of being indented twice. */
+.footer-column .footer-social { display: flex; width: fit-content; align-items: center; gap: 0.6rem; }
+.footer-social svg { width: 1.2rem; height: 1.2rem; flex: none; }
+@media (max-width: 56.25rem) { .site-footer { padding-inline: 0; } }

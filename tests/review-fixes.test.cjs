@@ -59,3 +59,9 @@ test('Reviews change by themselves, but wait for readers and respect reduced mot
 test('Review arrows show only to people who have turned animations off', () => {
   assert.match(read('public/site.css'), /@media \(prefers-reduced-motion:\s*no-preference\)\{\.reviews__controls\{display:none\}\}/);
 });
+
+test('Both footer social links use the aligned icon style on every page', () => {
+  for (const page of ['index', 'story', 'visit', 'gallery', 'menu']) {
+    assert.equal((read(`public/${page}.html`).match(/class="footer-social"/g) || []).length, 2, page);
+  }
+});
