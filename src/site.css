@@ -6864,3 +6864,17 @@ body.page-visit {
 @media (max-width: 39.99rem) { .reviews__track { grid-auto-columns: 100%; } }
 /* The reviews change by themselves, so the arrows only show to people who have turned animations off. */
 @media (prefers-reduced-motion: no-preference) { .reviews__controls { display: none; } }
+
+/* Swiped menu cards, 30 December 2026. iPhone Safari left one square of a card unpainted: it paints a scrolling
+   row in tiles. Each picture gets its own small layer, drawn whole, and a painted shadow replaces the live filter.
+   The row also runs to the screen edges, so a card slides off the screen instead of being cut short of it. */
+@media (max-width: 56.25rem) {
+  .menu-explore__row { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .menu-explore__media {
+    transform: translateZ(0);
+    background:
+      radial-gradient(38% 9% at 50% 79%, rgba(0, 0, 0, 0.42), transparent),
+      radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--tile) 55%, #fff 18%) 0%, var(--tile) 58%, color-mix(in srgb, var(--tile) 70%, #000) 100%);
+  }
+  .menu-explore__media img { filter: none; }
+}
