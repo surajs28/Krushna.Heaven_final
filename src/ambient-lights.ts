@@ -31,6 +31,7 @@ export const mountAmbientLights = (host: HTMLElement, reducedMotion: MediaQueryL
   let height = 0;
   let frame = 0;
   let visible = false;
+  let pausedAt = 0;
   const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
@@ -91,6 +92,7 @@ export const mountAmbientLights = (host: HTMLElement, reducedMotion: MediaQueryL
   };
 
   const loop = (time: number) => {
+    pausedAt = time;
     draw(time);
     frame = window.requestAnimationFrame(loop);
   };
@@ -99,8 +101,8 @@ export const mountAmbientLights = (host: HTMLElement, reducedMotion: MediaQueryL
     window.cancelAnimationFrame(frame);
     frame = 0;
     if (!visible || document.hidden) return;
-    if (reducedMotion.matches) {
-      draw(0);
+    if (reducedMotion.matches || document.documentElement.classList.contains("is-motion-paused")) {
+      draw(pausedAt);
       return;
     }
     frame = window.requestAnimationFrame(loop);
@@ -109,13 +111,14 @@ export const mountAmbientLights = (host: HTMLElement, reducedMotion: MediaQueryL
   resize();
   new ResizeObserver(() => {
     resize();
-    if (!frame && visible) draw(0);
+    if (!frame && visible) draw(pausedAt);
   }).observe(canvas);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();
   }).observe(host);
   document.addEventListener("visibilitychange", sync);
+  document.addEventListener("motion-toggle", sync);
   reducedMotion.addEventListener?.("change", sync);
   window.addEventListener("pointermove", (event) => {
     if (!finePointer.matches) return;

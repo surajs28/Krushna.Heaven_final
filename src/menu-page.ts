@@ -135,6 +135,14 @@ if (toggle && panel && input && statusLine && empty && catalogue) {
     }
   };
 
+  // A section link chosen mid-search would point at something hidden: clear the search, then let the link scroll.
+  document.addEventListener("click", (event) => {
+    if (!input.value || !(event.target instanceof Element)) return;
+    const id = event.target.closest("a[href^='#']")?.getAttribute("href")?.slice(1);
+    const target = id ? document.getElementById(id) : null;
+    if (target && catalogue.contains(target)) setOpen(false);
+  });
+
   toggle.hidden = false;
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
   input.addEventListener("input", () => {

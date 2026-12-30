@@ -63,6 +63,15 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 - Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
 - Scoop images remain illustrative and are small (about 400 px). One real, dark, side-lit photograph per family is wanted, Fruit fresh first because its current image shows chocolate scoops.
 
+### Search, gallery links and motion control — 30 December 2026
+
+Requested by the user after an outside review; each finding was reproduced first.
+
+- Choosing any menu section link during a search clears the search, then scrolls to that section.
+- The gallery address always names the photo on screen by its stable ID (not its position), including photos opened by tapping. Back still leaves in one step; closing removes it.
+- A small button at the hero's lower right pauses the film, the flavour band and the drifting lights together, and remembers the choice for the visit. It is not shown for reduced motion. The film itself is unchanged.
+- Test: `tests/review-fixes.test.cjs`.
+
 ### Review cards aligned — 30 December 2026
 
 At the user's request, closed review cards share one height on Our story and Visit, with “Read more” and names on common lines. Three whole cards show on wide screens, two on laptops and tablets, and one with a peek of the next on phones. Opening a review grows only that card. Review wording is unchanged.
@@ -98,7 +107,7 @@ The preserved local preview is `../Krushna.Heaven_local-preview/`, served at `ht
 
 SEO configuration is `../Krushna.Heaven_local-preview/src/site/seo.json`; generation is handled by `scripts/build-seo.cjs` during the build. The canonical origin is configured as `https://krushna-heaven-final.vercel.app`. The Vercel configuration builds static output and redirects /index.html to the root. This configuration is now deployed.
 
-The build and all 53 tests pass (38 at the earlier release, plus fifteen added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
+The build and all 56 tests pass (38 at the earlier release, plus eighteen added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
 
 ### What remains
 
