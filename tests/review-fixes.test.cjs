@@ -16,3 +16,7 @@ test('The gallery address follows the photo by its stable ID', () => {
   assert.equal(ids.length, 11);
   assert.equal(new Set(ids).size, 11);
 });
+
+test('Opening the menu never swaps in a second, unstyled label', () => {
+  assert.doesNotMatch(read('public/site.css'), /home-menu-trigger:{1,2}after\{content:"Menu"/);
+});
