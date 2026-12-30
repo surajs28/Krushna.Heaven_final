@@ -63,6 +63,10 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 - Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
 - Scoop images remain illustrative and are small (about 400 px). One real, dark, side-lit photograph per family is wanted, Fruit fresh first because its current image shows chocolate scoops.
 
+### Review cards aligned — 30 December 2026
+
+At the user's request, closed review cards share one height on Our story and Visit, with “Read more” and names on common lines. Three whole cards show on wide screens, two on laptops and tablets, and one with a peek of the next on phones. Opening a review grows only that card. Review wording is unchanged.
+
 ### Room colour carried into the menu — 30 December 2026
 
 Requested by the user. A “See all … flavours” link in the Flavour Room opens the menu in that room's colour, which clears in about 1.5 seconds. It shows once, only on arrival from the room, never blocks taps, and is skipped for reduced motion. The menu layout and catalogue are unchanged. Sources: `src/flavour-room.ts`, `src/site/menu-page.html`.

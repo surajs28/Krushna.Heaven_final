@@ -6819,3 +6819,21 @@ body.page-visit {
 .open-now[data-open-now="closed"]::before { border: 2px solid #d8bdc4; background: transparent; box-shadow: none; }
 .open-now + .page-opener__actions { margin-top: 1.1rem; }
 .home-visit__card .open-now { margin: 0 0 1.1rem; }
+
+/* Guest reviews: every closed card has the same height, with "Read more" and names on shared lines.
+   Only the card being read grows. Wider screens show whole cards instead of a faded slice. */
+.review-card { align-content: start; }
+.review-card blockquote { min-height: calc(1.5em * 8); }
+.review-card__more[hidden] { display: block; visibility: hidden; }
+.review-card figcaption { min-height: 2.9rem; }
+@media (min-width: 40rem) {
+  .reviews__track {
+    --cards: 2;
+    grid-auto-columns: calc((100% - (var(--cards) - 1) * 1.25rem) / var(--cards));
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+@media (min-width: 90rem) {
+  .reviews__track { --cards: 3; }
+}
