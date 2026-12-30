@@ -25,15 +25,11 @@ export const mountGalleryReel = (slider: HTMLElement, reducedMotion: MediaQueryL
   row.append(...originals.map(copy));
   const items = Array.from(row.children) as HTMLElement[];
 
-  const section = slider.closest("section") ?? slider;
-  const toggle = section.querySelector<HTMLButtonElement>("[data-reel-toggle]");
-  const toggleLabel = section.querySelector<HTMLElement>("[data-reel-toggle-label]");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
   let index = count;
   let timer = 0;
   let rewindTimer = 0;
-  let userPaused = false;
   let hovering = false;
   let focused = false;
   let visible = false;
@@ -75,7 +71,7 @@ export const mountGalleryReel = (slider: HTMLElement, reducedMotion: MediaQueryL
     }
   };
 
-  const canPlay = () => !userPaused && !hovering && !focused && visible && !dragging &&
+  const canPlay = () => !hovering && !focused && visible && !dragging &&
     !menuOpen && !document.hidden && !reducedMotion.matches;
 
   const sync = () => {
@@ -83,21 +79,7 @@ export const mountGalleryReel = (slider: HTMLElement, reducedMotion: MediaQueryL
     timer = 0;
     slider.classList.toggle("is-in-view", visible && !document.hidden && !menuOpen && !reducedMotion.matches);
     if (canPlay()) timer = window.setInterval(() => goTo(index + 1), STEP_MS);
-    if (toggle) toggle.hidden = reducedMotion.matches;
   };
-
-  const syncToggle = () => {
-    if (!toggle) return;
-    toggle.setAttribute("aria-pressed", String(userPaused));
-    toggle.setAttribute("aria-label", userPaused ? "Play the moving photos" : "Pause the moving photos");
-    if (toggleLabel) toggleLabel.textContent = userPaused ? "Play" : "Pause";
-  };
-
-  toggle?.addEventListener("click", () => {
-    userPaused = !userPaused;
-    syncToggle();
-    sync();
-  });
 
   // Drag or swipe one photo at a time; a real drag never also counts as a tap.
   let baseX = 0;
@@ -186,5 +168,4 @@ export const mountGalleryReel = (slider: HTMLElement, reducedMotion: MediaQueryL
   slider.classList.add("is-ready");
   slider.scrollLeft = 0;
   paint(false);
-  syncToggle();
 };
