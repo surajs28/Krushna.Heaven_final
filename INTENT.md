@@ -63,6 +63,10 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 - Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
 - Scoop images remain illustrative and are small (about 400 px). One real, dark, side-lit photograph per family is wanted, Fruit fresh first because its current image shows chocolate scoops.
 
+### Footer social links lined up — 30 December 2026 (approved and published)
+
+- Instagram and Facebook icons share one size and sit level with their words on every page (`.footer-social`). On phones and tablets the footer now lines up with the page instead of being indented twice.
+
 ### Swiped menu cards on phones — 30 December 2026 (approved and published)
 
 - An iPhone screenshot showed one square of the Gelato card unpainted. Safari paints a scrolling row in tiles; each card picture now has its own small layer and a painted shadow instead of a live filter. Not reproduced or confirmed on a real iPhone yet.
