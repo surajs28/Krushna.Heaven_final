@@ -20,3 +20,22 @@ test('The gallery address follows the photo by its stable ID', () => {
 test('Opening the menu never swaps in a second, unstyled label', () => {
   assert.doesNotMatch(read('public/site.css'), /home-menu-trigger:{1,2}after\{content:"Menu"/);
 });
+
+test('A wrong address opens our own page, which works at any depth and uses the current styles', () => {
+  const lost = read('public/404.html');
+  assert.match(lost, /name="robots" content="noindex"/);
+  const links = [...lost.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+  links.forEach((link) => {
+    assert.ok(link.startsWith('/'), link);
+    const file = link.split(/[?#]/)[0];
+    assert.ok(fs.existsSync(`public${file === '/' ? '/index.html' : file}`), link);
+  });
+  assert.equal(lost.match(/site\.css\?v=([\w-]+)/)[1], read('public/index.html').match(/site\.css\?v=([\w-]+)/)[1]);
+});
+
+test('Sections meant for reading have no drifting lights', () => {
+  const html = ['index', 'story', 'visit'].map((page) => read(`public/${page}.html`)).join('');
+  for (const name of ['reviews', 'visit-info', 'arrive', 'roof', 'hello', 'story-chapters', 'story-stats', 'menu-explore', 'dish-stories', 'home-story']) {
+    assert.doesNotMatch(html, new RegExp(`<section class="${name}"[^>]*data-ambient`), name);
+  }
+});

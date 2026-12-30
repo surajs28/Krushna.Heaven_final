@@ -409,3 +409,25 @@ body.page-home--gelato .home-menu-trigger > .menu-lines { display: inline-block;
 @media (prefers-reduced-motion: reduce) {
   .flavour-room *, .flavour-room.is-ready * { transition: none !important; }
 }
+
+/* Page not found. */
+.page-lost { background: #300c18; }
+.lost {
+  display: grid;
+  min-height: 100svh;
+  grid-template-rows: auto 1fr;
+  padding: 1.5rem var(--gutter) 3rem;
+  background: radial-gradient(circle at 50% 42%, #7c1340 0%, #4a0f2a 32%, #300c18 70%);
+  color: var(--ivory);
+  text-align: center;
+}
+.lost__brand { display: inline-flex; min-height: 44px; align-items: center; justify-self: center; gap: .6rem; color: inherit; font: 650 1.2rem/1 var(--display); letter-spacing: -.03em; text-decoration: none; }
+.lost__brand img { width: 2.6rem; height: 2.6rem; }
+.lost__copy { align-self: center; }
+.lost__cart { position: relative; width: min(17rem, 70vw); margin: 0 auto 1.8rem; }
+.lost__cart img { position: relative; z-index: 1; width: 6.6rem; height: auto; margin: 0 auto -.75rem; transform: rotate(-7deg); transform-origin: 50% 100%; }
+.lost__cart svg { display: block; width: 100%; fill: #f0749d; }
+.lost h1 { margin: 0; font-size: clamp(3rem, 8vw, 5.6rem); font-weight: 480; line-height: 1; }
+.lost h1 em { display: block; }
+.lost p { max-width: 30rem; margin: 1.3rem auto 2rem; font-size: 1.15rem; line-height: 1.55; }
+.lost__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }

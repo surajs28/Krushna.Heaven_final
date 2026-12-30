@@ -62,7 +62,7 @@ test('Both pages carry the built review section that matches the data status', (
     const html = fs.readFileSync(page, 'utf8');
     assert.equal(count(html, '<!-- testimonials:start -->'), 1, page);
     assert.equal(count(html, '<!-- testimonials:end -->'), 1, page);
-    assert.equal(count(html, 'data-reviews '), shown, page);
+    assert.equal(count(html, 'data-reviews>'), shown, page);
     assert.equal(count(html, 'class="review-card"'), shown * data.reviews.length, page);
     if (data.status !== 'sample') assert.doesNotMatch(html, /review-card__sample|reviews__badge/, `${page}: no sample reviews outside sample mode`);
   }

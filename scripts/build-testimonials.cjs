@@ -40,7 +40,7 @@ function render(data) {
           </figure>`;
   }).join('');
   return `${START}
-    <section class="reviews${sample ? ' reviews--sample' : ''}" aria-labelledby="reviews-title" data-reviews data-ambient>
+    <section class="reviews${sample ? ' reviews--sample' : ''}" aria-labelledby="reviews-title" data-reviews>
       <div class="reviews__inner container">
         <header class="reviews__head">
           <p class="eyebrow-line reveal">Guest reviews</p>
