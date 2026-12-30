@@ -9,6 +9,7 @@ import {
   Menu,
   Phone,
   Expand,
+  Heart,
   IceCreamCone,
   PartyPopper,
   UtensilsCrossed,
@@ -44,6 +45,7 @@ const iconSet = {
   Menu,
   Phone,
   Expand,
+  Heart,
   IceCreamCone,
   PartyPopper,
   UtensilsCrossed,
@@ -233,25 +235,8 @@ if (hero && heroVideo) {
 const heroMotion = gsap.matchMedia();
 heroMotion.add("(prefers-reduced-motion: no-preference)", () => {
   if (!hero) return;
-  const lineInners = hero.querySelectorAll<HTMLElement>(".hero__line > span");
-  const introEyebrow = hero.querySelector<HTMLElement>('[data-hero-intro="eyebrow"]');
-  const introCopy = hero.querySelector<HTMLElement>('[data-hero-intro="copy"]');
-  const introActions = hero.querySelector<HTMLElement>('[data-hero-intro="actions"]');
-  const introCue = hero.querySelector<HTMLElement>('[data-hero-intro="cue"]');
-  const introSeal = hero.querySelector<HTMLElement>('[data-hero-intro="seal"]');
   const heroMedia = hero.querySelector<HTMLElement>(".hero__media");
   const heroCopy = hero.querySelector<HTMLElement>(".hero__copy");
-  const introHeader = document.querySelector<HTMLElement>(".page-home .site-header");
-  const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-  // Headline leads; navigation and actions stay usable from the first frame.
-  if (introHeader) intro.from(introHeader, { opacity: 0.6, y: -8, duration: 0.4 }, 0);
-  intro.from(lineInners, { yPercent: 108, duration: 0.8, stagger: 0.08 }, 0);
-  if (introEyebrow) intro.from(introEyebrow, { autoAlpha: 0, y: 12, duration: 0.5 }, 0.12);
-  if (introCopy) intro.from(introCopy, { autoAlpha: 0, y: 16, duration: 0.55 }, 0.38);
-  if (introActions) intro.from(introActions.children, { opacity: 0.75, y: 10, duration: 0.45, stagger: 0.05 }, 0.5);
-  if (introCue) intro.from(introCue, { autoAlpha: 0, y: 10, duration: 0.5 }, 0.75);
-  if (introSeal) intro.from(introSeal, { autoAlpha: 0, scale: 0.88, duration: 0.6 }, 0.75);
 
   if (heroMedia) {
     // The film drifts at ~18% of scroll speed while it gently enlarges, as on the reference.
@@ -1064,7 +1049,7 @@ if (galleryGrid && galleryViewer) {
   // A photo tapped in the homepage reel arrives as #photo-N and opens straight in the viewer.
   const openFromHash = () => {
     const match = /^#photo-(\d+)$/.exec(window.location.hash);
-    const target = match ? triggers[Number(match[1]) - 1] : undefined;
+    const target = match ? triggers.find(trigger => trigger.closest("figure")?.id === `photo-${match[1]}`) : undefined;
     if (!target) return;
     target.scrollIntoView({ block: "center", behavior: "instant" as ScrollBehavior });
     target.click();
@@ -1252,3 +1237,38 @@ if (revealTargets.length && "IntersectionObserver" in window && !reducedMotion.m
 }
 
 root.dataset.ready = "true";
+
+// A small, local-only appreciation toggle. No requests, counts or profile tracking.
+const cafeHearts = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-cafe-heart]"));
+if (cafeHearts.length) {
+  const preferenceKey = "krushna-cafe-heart";
+  let loved = false;
+  try { loved = localStorage.getItem(preferenceKey) === "true"; } catch {}
+  const renderLove = () => cafeHearts.forEach(button => {
+    button.setAttribute("aria-pressed", String(loved));
+    button.setAttribute("aria-label", loved ? "Remove love for Krushna’s Heaven" : "Love Krushna’s Heaven");
+  });
+  renderLove();
+  cafeHearts.forEach(button => {
+    let pulse: Animation | undefined;
+    button.addEventListener("click", event => {
+      loved = !loved;
+      renderLove();
+      try { localStorage.setItem(preferenceKey, String(loved)); } catch {}
+      pulse?.cancel();
+      const icon = button.querySelector("svg");
+      if (loved && icon && !reducedMotion.matches && event.detail !== 0) {
+        pulse = icon.animate(
+          [{ transform: "scale(1)" }, { transform: "scale(1.18)", offset: .4 }, { transform: "scale(1)" }],
+          { duration: 250, easing: "cubic-bezier(0.23,1,0.32,1)" }
+        );
+      }
+    });
+  });
+  window.addEventListener("storage", event => {
+    if (event.key === preferenceKey || event.key === null) {
+      loved = event.key === null ? false : event.newValue === "true";
+      renderLove();
+    }
+  });
+}

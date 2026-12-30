@@ -89,7 +89,7 @@ const drinks = [...groups.brews.map(g=>regular(g,6)), ...groups.mocktails.map(g=
 // Round 4 (M15): no Protein bar hours. The final PDF keeps "Available from 6.30am - 10.30 am" only as
 // hidden text; the printed page doesn't show it, so the site waits for the café to confirm the hours.
 export const menuChapters: MenuChapter[] = [
-  {id:'gelato',title:'Premium Gelatos',short:'Gelatos',description:'Slow-churned gelato in four families of flavour, then shakes, falooda, mastani and sundaes to finish.',image:'assets/krushna/gelato.jpeg',groups:[...flavourGroups,...scoops,cones]},
+  {id:'gelato',title:'Premium Gelatos',short:'Gelatos',description:'Gelato in four families of flavour, then shakes, falooda, mastani and sundaes to finish.',image:'assets/krushna/gelato.jpeg',groups:[...flavourGroups,...scoops,cones]},
   {id:'woodfire',title:'Woodfire Pizza',short:'Woodfire Pizza',description:'Explore our sourdough pizzas, calzones and artisanal panuozzo.',image:'assets/krushna/dna/woodfire-pizza-480.webp',groups:groups.savoury.slice(5).map((g,i)=>regular(g,i===0?4:5))},
   {id:'brews',title:'Brews',short:'Brews',description:'From a first espresso to a long conversation. Coffee, tea and something refreshing.',image:'assets/krushna/gallery/responsive/08-signature-coffee-800.webp',groups:drinks},
   {id:'waffles',title:'Waffles & sweet plates',short:'Waffles',description:'Waffles, mini pancakes and artisanal desserts. Leave room for something sweet.',image:'assets/krushna/gallery/responsive/01-brownie-gelato-480.webp',groups:groups.desserts.map((g,i)=>({...regular(g,i===4?11:10),id:i===4?'desserts':i===0?'waffle-selection':slug(g.title!)}))},

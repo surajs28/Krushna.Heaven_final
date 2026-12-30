@@ -1,3 +1,5 @@
+@import "./mr-gelato-home.css";
+
 @font-face {
   font-family: "Fraunces";
   src: url("assets/krushna/fraunces.woff2") format("woff2"), url("assets/krushna/fraunces.ttf") format("truetype");
@@ -60,7 +62,7 @@ main [id] {
 
 body {
   margin: 0;
-  min-width: 20rem;
+  min-width: 0;
   overflow-x: clip;
   background: var(--ivory);
   color: var(--espresso);

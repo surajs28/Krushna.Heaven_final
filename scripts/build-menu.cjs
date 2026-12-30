@@ -180,14 +180,7 @@ const gelatoStory = `
         <div class="gelato-story__lead">
           <p class="eyebrow-line">The story of gelato</p>
           <h2 id="gelato-story-title"><em class="glow-text">Gelato</em> is Italian for “frozen”.</h2>
-          <p>Traditionally from northern Italy, gelato is churned more slowly than ice cream, with less air and less fat, so the creaminess and the flavour come through first.</p>
         </div>
-        <ul class="gelato-facts">
-          <li><b>Slow-churned</b><span>Less air means a denser scoop and a deeper flavour.</span></li>
-          <li><b>100% vegetarian</b><span>Every gelato on our menu is vegetarian.</span></li>
-          <li><b>Sorbetto</b><span>Our sorbettos are made from water, sugar and fresh fruit.</span></li>
-          <li><b>Variegato</b><span>The ripples and toppings folded through a gelato have a name: variegato.</span></li>
-        </ul>
         <div class="gelato-lingo">
           <h3>Useful gelato lingo</h3>
           <dl>
@@ -198,8 +191,8 @@ const gelatoStory = `
         </div>
         <div class="scoop-sizes">
           <h3>Scoop serving sizes</h3>
-          <ol>${[['Single scoop', 73], ['Double scoop', 133], ['Family pack', 250], ['Large pack', 500]].map(([label, grams]) => `
-            <li style="--d: ${(Math.sqrt(grams / 500) * 5.5).toFixed(2)}"><span class="scoop-sizes__dot" aria-hidden="true"></span><b>${label}</b><span>${grams} g</span></li>`).join('')}
+          <ol>${sizes.map(([, label]) => `
+            <li><b>${label}</b></li>`).join('')}
           </ol>
         </div>
       </div>
@@ -217,7 +210,7 @@ const main = `<main id="main" class="carte">
           <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">The menu</span></nav>
           <p class="eyebrow-line">Five chapters · ${allMenuItems.length} dishes</p>
           <h1 id="menu-title">The <em class="glow-text">menu.</em></h1>
-          <p class="carte-hero__lede">Every craving has its own chapter. Slow-churned gelato, sourdough pizza, brews, waffles and savoury plates, all made for sharing.</p>
+          <p class="carte-hero__lede">Every craving has its own chapter. Gelato, sourdough pizza, brews, waffles and savoury plates, all made for sharing.</p>
           <div class="carte-hero__actions">
             <a class="button" href="#gelato">Start with gelato <i data-lucide="arrow-down"></i></a>
             <a class="button button--ghost" href="${PDF}" download>Download the menu <span class="button__meta">PDF · ${pdfSize}</span></a>

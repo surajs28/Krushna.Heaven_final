@@ -17,7 +17,7 @@ export function dnaSwipeTarget(
   width: number,
   cancelled = false,
 ) {
-  if (cancelled) return Math.round(position);
+  if (cancelled) return Math.round(start);
   const origin = Math.round(start);
   const nearest = Math.round(position);
   const threshold = Math.max(28, Math.min(48, width * 0.08));

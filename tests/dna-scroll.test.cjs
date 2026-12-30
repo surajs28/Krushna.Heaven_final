@@ -8,6 +8,11 @@ vm.runInNewContext(code, context);
 const dna = context.module.exports;
 
 const CARDS = 5;
+test('Interrupted swipes return to their starting card after passing halfway', () => {
+  assert.equal(dna.dnaSwipeTarget(1, 1.8, -180, -1, 391, true), 1);
+  assert.equal(dna.dnaSwipeTarget(1, .2, 180, 1, 391, true), 1);
+  assert.equal(dna.dnaSwipeTarget(1, 1.8, -180, -1, 391, false), 2);
+});
 const REST = 0.35;
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} ≈ ${expected}`);
 
