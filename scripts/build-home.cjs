@@ -17,11 +17,21 @@ const descriptions = [
   'Smooth, mellow and comforting.',
   'Something a little more indulgent.',
 ];
+// Lead with recognisable flavours; most carry a recommendation badge on the menu.
+const featured = [
+  ['Belgian Chocolate', 'Chocolate Hazelnut'],
+  ['Mango Alphonso', 'Sitafal'],
+  ['Royal Kulfi', 'Vanilla Madagascar'],
+  ['Pistachio', 'Whisky N Cream'],
+];
+families.forEach((family, i) => featured[i].forEach(name => {
+  if (!family.items.some(item => item.name === name)) throw new Error(`${name} is not in ${family.title}`);
+}));
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const familyLinks = families.map((family, i) => `
           <li class="reveal"><a class="gelato-family gelato-family--${tones[i]}" href="menu.html#${family.id}">
             <span class="gelato-family__art"><img src="assets/krushna/menu/${art[i]}.webp" alt="" width="420" height="400" loading="lazy" decoding="async" /></span>
-            <span class="gelato-family__body"><span class="gelato-family__count">${family.items.length} flavours</span><h3>${escape(family.title)}</h3><span class="gelato-family__description">${descriptions[i]}</span><span class="gelato-family__examples">${escape(family.items.slice(0, 2).map(item => item.name).join(' · '))}</span><span class="gelato-family__action">Explore flavours <i data-lucide="arrow-right"></i></span></span>
+            <span class="gelato-family__body"><span class="gelato-family__count">${family.items.length} flavours</span><h3>${escape(family.title)}</h3><span class="gelato-family__description">${descriptions[i]}</span><span class="gelato-family__examples">${escape(featured[i].join(' · '))}</span><span class="gelato-family__action">Explore flavours <i data-lucide="arrow-right"></i></span></span>
           </a></li>`).join('');
 const htmlPath = path.join(root, 'public/index.html');
 let html = fs.readFileSync(htmlPath, 'utf8');

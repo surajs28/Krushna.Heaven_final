@@ -16,16 +16,30 @@ The customer-facing relationship is **Mr Gelato at Krushna’s Heaven**. Krushna
 
 | Area | Current local implementation | Purpose |
 |---|---|---|
-| Homepage hero | Centred Krushna’s Heaven header, Menu at the left, and an ivory Mr Gelato signature directly above “Five cravings. Gelato first.” Supporting line reads “Made for evenings together.” Menu and visit actions sit side by side, followed by “Begin the story”. | Identifies both brands immediately and explicitly puts gelato first. |
-| Logo entrance | The supplied logo is separated into its cup/cart, soft-serve top and lettering. The cup appears, the top drops into place with a small settling motion, and the lettering reveals. The sequence completes in about 1.7 seconds, once per page opening. Reduced motion shows the assembled mark. | Gives Mr Gelato a recognisable opening moment tied to its own artwork. |
+| Homepage hero | Centred Krushna’s Heaven header, Menu at the left, and an ivory Mr Gelato signature directly above “Five cravings. Gelato first.” Supporting line reads “Made for evenings together.” The raspberry “Explore gelato flavours” action leads and “Plan your visit” is outlined; they sit side by side on larger screens and stack on phones, followed by “Begin the story”. | Identifies both brands immediately and explicitly puts gelato first. |
+| Logo entrance | The supplied logo is separated into its cup/cart, soft-serve top and lettering. The cup appears, the top drops into place with a small settling motion, and the lettering reveals. The sequence completes in about 1.7 seconds, once per page opening, and waits for the logo file so slow connections still see it. Reduced motion shows the assembled mark. | Gives Mr Gelato a recognisable opening moment tied to its own artwork. |
 | Hero film | The previously selected desktop and portrait preparation films continue in the existing player. The new film experiment was declined. Poster handling, warm grading and wine shading support the logo and readable copy. | Reuses the preparation footage the user preferred. The brand mark and headline establish the gelato focus as the montage plays. |
-| Early flavour discovery | “The Mr Gelato collection — Find your favourite.” Four families show catalogue counts, larger scoop imagery, short descriptions and direct menu links. Counts total 45 flavours. Two columns on desktop and one family per row on phones. | Gives gelato a dedicated discovery stage before visitors reach the wider café categories. |
-| Five-category DNA carousel | Gelato remains first, with Mr Gelato in its caption. “Gelato first. More to enjoy.” introduces pizza, brews, waffles and savoury bites. | Presents the other offerings as the continuation of a gelato-led visit. |
+| Early flavour discovery | “The Mr Gelato collection — Find your favourite.” Four families show catalogue counts, larger scoop imagery, short descriptions, two named catalogue flavours each (mostly menu-badged) and direct menu links. Counts total 45 flavours. Two columns on desktop and one family per row on phones. | Gives gelato a dedicated discovery stage before visitors reach the wider café categories. |
+| Five-category DNA carousel | Gelato remains first, with Mr Gelato in its caption. “Pull up a chair. Taste it all.” introduces pizza, brews, waffles and savoury bites. | Presents the other offerings as the continuation of a gelato-led visit. |
 | Menu | The user preferred and restored the earlier dark menu layout. All 188 entries, four flavour families, serving-size controls, search, category links and menu PDF are retained. The proposed “Find your flavour” menu redesign is superseded. | Keeps the usable catalogue and the layout the user chose. Homepage and Story links take visitors directly to gelato. |
 | Story | Opens with “Mr Gelato. At Krushna’s Heaven.” The real counter leads the first chapter, followed by flavour choice and the franchise relationship. The 45-flavour statistic appears first. Kitchen, brews and gathering chapters follow using the existing storytelling system. | Explains the relationship and establishes gelato before describing the broader café experience. |
 | Gallery | Gelato, the counter and sweet dishes lead the sequence, followed by the café and supporting food. Existing photo IDs remain stable. | Makes the first photographic impression reflect the business priority. |
 | Visit | Opens with the real counter and “Your next scoop. Right here.” The Mr Gelato service card precedes the café card. Directions, address, phone, email and map remain accessible. | Connects the gelato story to a practical invitation to visit the venue. |
 | Search and sharing | Page-specific titles and descriptions, social previews, business/brand structured data and the sitemap reflect the repositioning. Homepage title is “Mr Gelato at Krushna's Heaven | Wanowrie, Pune”. | Carries the brand relationship into search metadata and shared links. |
+
+### Gelato emphasis refinement — 30 December 2026
+
+The user approved these seven changes after reviewing before/after mockups, and authorised publishing them:
+
+1. The hero loads `public/assets/mr-gelato/logo-mark.png` (33 KB), a lossless crop of the supplied artwork. The 247 KB promotional photograph `logo-source.jpg`, which showed two children, is removed from the published site. It remains in earlier Git history. No AI redraw was used.
+2. The logo entrance waits until that file has loaded, and shows normally if it fails or JavaScript is off.
+3. Phones no longer download the desktop hero poster as well as their own.
+4. The hero logo is larger, except in short laptop windows. The gelato action is now the primary button. The existing film is unchanged.
+5. Homepage family examples: Belgian Chocolate and Chocolate Hazelnut; Mango Alphonso and Sitafal; Royal Kulfi and Vanilla Madagascar; Pistachio and Whisky N Cream. The build stops if a name leaves its catalogue family.
+6. The carousel heading is “Pull up a chair. Taste it all.” so “Gelato first” is not repeated from the hero.
+7. “Vegetarian” is removed from the burger image description, all pages share one CSS/JS version tag, and `tests/home-hero.test.cjs` covers the logo, poster and version tags.
+
+Questions for the owner: more real gelato photographs; whether the pink gelato cup image is a real café photograph; whether every pizza is wood-fired and hand-stretched; and whether the site will move to krushnasheaven.com. Settle the domain before Search Console setup, because canonical URLs use the Vercel address.
 
 ### Design and motion decisions
 
@@ -47,7 +61,7 @@ The preserved local preview is `../Krushna.Heaven_local-preview/`, served at `ht
 
 SEO configuration is `../Krushna.Heaven_local-preview/src/site/seo.json`; generation is handled by `scripts/build-seo.cjs` during the build. The canonical origin is configured as `https://krushna-heaven-final.vercel.app`. The Vercel configuration builds static output and redirects /index.html to the root. This configuration is now deployed.
 
-The build and all 38 tests pass. Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
+The build and all 41 tests pass (38 at the earlier release, plus three added on 30 December 2026). Checks covered 283 local link/asset references, duplicate IDs, laptop and narrow-phone widths, hero playback, navigation focus, menu search recovery, serving-size selection and gallery keyboard/deep-link behaviour. SEO generation is repeatable, with consistent canonicals, sitemap, sharing metadata and parseable structured data.
 
 ### What remains
 
