@@ -39,3 +39,13 @@ test('Sections meant for reading have no drifting lights', () => {
     assert.doesNotMatch(html, new RegExp(`<section class="${name}"[^>]*data-ambient`), name);
   }
 });
+
+test('Read reviews on Google opens the Reviews tab, not the listing overview', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  for (const page of ['story', 'visit']) {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'public', page + '.html'), 'utf8');
+    const link = html.match(/href="([^"]+)"[^>]*>Read reviews on Google/);
+    assert.ok(link, page);
+    assert.match(link[1], /0x9e6b4efbc4673daa.*!9m1!1b1$/);
+  }
+});
