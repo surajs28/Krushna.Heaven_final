@@ -63,7 +63,7 @@ The user approved the mockup, reviewed a working local preview, and authorised p
 - Sources: `scripts/build-home.cjs`, `src/flavour-room.ts`, `src/mr-gelato-home.css`; test: `tests/flavour-room.test.cjs`.
 - Scoop images remain illustrative and are small (about 400 px). One real, dark, side-lit photograph per family is wanted, Fruit fresh first because its current image shows chocolate scoops.
 
-### Fewer template habits across the site — 30 December 2026 (local, awaiting approval)
+### Fewer template habits across the site — 30 December 2026 (approved and published)
 
 - The panna cotta and brownie photos carry an AI-generator star mark, so they are off every page until the client supplies real ones. Do not crop the mark off and reuse them. Ask where the gelato cup photo came from too. Gallery and reel now show nine photos; remaining photo IDs are unchanged.
 - Headings are plain ivory and mostly plain words. Small capital labels above headings are gone.
