@@ -3899,7 +3899,7 @@ body.page-menu {
   position: relative;
   padding: 8.5rem 0 clamp(2.5rem, 5vw, 4rem);
   overflow: clip;
-  background: radial-gradient(80% 70% at 88% 18%, rgba(207, 21, 84, 0.2), transparent 62%), var(--night);
+  background: radial-gradient(46rem 40rem at 76% 25rem, rgba(150, 44, 66, 0.4), transparent 72%), var(--night);
   isolation: isolate;
 }
 
@@ -3935,8 +3935,38 @@ body.page-menu {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
+  align-items: center;
+  column-gap: 2rem;
   margin-top: 2rem;
 }
+
+.carte-hero__download {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ivory);
+  text-decoration: none;
+}
+
+.carte-hero__download b {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(239, 194, 138, 0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+}
+
+.carte-hero__download:hover b { text-decoration-color: currentColor; }
+
+.carte-hero__download span {
+  color: rgba(255, 248, 237, 0.66);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* Quieter lights behind the words and the cup. */
+.carte-hero > .ambient-lights { opacity: 0.55; }
 
 /* The arch from the printed menu's cover, holding the branded gelato cup. */
 .carte-hero__art {
@@ -3960,50 +3990,27 @@ body.page-menu {
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
+  animation: carte-settle 1.8s var(--ease-gallery) both;
 }
 
+/* One fine gold line, the same distance from the picture on every side. */
 .carte-hero__outline {
   position: absolute;
   inset: -0.85rem;
   width: calc(100% + 1.7rem);
-  height: calc(100% + 0.85rem);
-  color: rgba(239, 194, 138, 0.7);
+  height: calc(100% + 1.7rem);
+  color: rgba(239, 194, 138, 0.75);
   pointer-events: none;
+  animation: carte-line 1.6s 0.25s var(--ease-gallery) both;
 }
 
-.carte-hero__feather {
-  position: absolute;
-  top: -8%;
-  right: -26%;
-  height: 112%;
-  opacity: 0.32;
-  transform: rotate(16deg);
-  pointer-events: none;
+@keyframes carte-settle {
+  from { transform: scale(1.07); }
 }
 
-.carte-hero__scoop {
-  position: absolute;
-  width: 42%;
-  filter: drop-shadow(0 1.4rem 1.6rem rgba(0, 0, 0, 0.55));
-  animation: carte-float 7s ease-in-out infinite;
-}
-
-.carte-hero__scoop--a {
-  bottom: 4%;
-  left: -24%;
-}
-
-.carte-hero__scoop--b {
-  right: -20%;
-  bottom: -6%;
-  width: 36%;
-  animation-delay: -3.5s;
-}
-
-@keyframes carte-float {
-  50% {
-    transform: translateY(-12px) rotate(-3deg);
-  }
+@keyframes carte-line {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
 }
 
 /* ---------- Chapter index (table of contents) ---------- */
@@ -5229,6 +5236,11 @@ body.page-menu {
 }
 
 @media (max-width: 56.25rem) {
+  /* One column: keep the glow behind the cup, not the words. */
+  .carte-hero {
+    background: radial-gradient(24rem 22rem at 50% 45rem, rgba(150, 44, 66, 0.42), transparent 74%), var(--night);
+  }
+
   .carte-hero__inner,
   .gelato-story__inner,
   .dish-stories__head {
@@ -5331,7 +5343,8 @@ body.page-menu {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .carte-hero__scoop {
+  .carte-hero__outline,
+  .carte-hero__arch img {
     animation: none;
   }
 
@@ -6865,7 +6878,7 @@ body.page-visit {
 @media (max-width: 56.25rem) { .site-footer { padding-inline: 0; } }
 
 /* Allergy line, on the first screen of the menu. */
-.carte-hero__allergy { width: fit-content; margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(239, 194, 138, 0.35); color: rgba(255, 248, 237, 0.86); font-size: 1rem; line-height: 1.5; }
+.carte-hero__allergy { width: fit-content; text-wrap: balance; margin: 1.6rem 0 0; color: rgba(255, 248, 237, 0.8); font-size: 0.95rem; line-height: 1.5; }
 .carte-hero__allergy strong { color: #efc28a; }
 
 /* Visit map: a note shows until Google's map arrives, and our bar sits under the map, not over Google's controls. */

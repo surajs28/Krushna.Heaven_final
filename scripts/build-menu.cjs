@@ -231,16 +231,13 @@ const main = `<main id="main" class="carte">
           <p class="carte-hero__lede">Every craving has its own chapter. Gelato, sourdough pizza, brews, waffles and savoury plates, all made for sharing.</p>
           <div class="carte-hero__actions">
             <a class="button" href="#gelato">Start with gelato <i data-lucide="arrow-down"></i></a>
-            <a class="button button--ghost" href="${PDF}" download>Download the menu <span class="button__meta">PDF · ${pdfSize}</span></a>
+            <a class="carte-hero__download" href="${PDF}" download><b>Download the menu</b> <span>PDF · ${pdfSize}</span></a>
           </div>
           <p class="carte-hero__allergy"><strong>Have an allergy?</strong> Please tell our team before you order.</p>
         </div>
         <div class="carte-hero__art" aria-hidden="true">
-          <img class="carte-hero__feather" src="${ART}peacock-feather.webp" alt="" />
           <div class="carte-hero__arch"><img src="${ART}gelato-cup.webp" alt="" fetchpriority="high" /></div>
-          <svg class="carte-hero__outline" viewBox="0 0 200 300" preserveAspectRatio="none"><path d="M2 300V118C2 72 40 48 69 31C85 22 95 13 100 2C105 13 115 22 131 31C160 48 198 72 198 118V300" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke" /></svg>
-          <img class="carte-hero__scoop carte-hero__scoop--a" src="${ART}scoop-chocolate.webp" alt="" />
-          <img class="carte-hero__scoop carte-hero__scoop--b" src="${ART}scoop-fruit.webp" alt="" />
+          <svg class="carte-hero__outline" viewBox="0 0 200 300" preserveAspectRatio="none"><path d="M2 298V118C2 72 40 48 69 31C85 22 95 13 100 2C105 13 115 22 131 31C160 48 198 72 198 118V298H2Z" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke" /></svg>
         </div>
       </div>
       <ol class="carte-index container">${menuChapters.map((c, i) => `
