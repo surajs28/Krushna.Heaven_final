@@ -6818,7 +6818,15 @@ body.page-visit {
 /* Clean phone layout (January 2027): five crowded sections simplified on phones only. Everything hidden here
    is decoration or a repeat of something still shown on the page or one tap away. Wider screens are unchanged. */
 body .hello-tile--second { display: none; }
+body .dna-intro--short { display: none; }
+/* The caption under the carousel already names the front card, so the photo does not repeat it. */
+body .dna-carousel.is-ready .dna-card .dna-card__name { display: none; }
 @media (max-width: 40rem) {
+  /* Flavour Room: room above the logo and below the selector, taken from the scoop. */
+  body .flavour-room__inner { padding-block: 5.5rem 1rem; }
+  body .dna-intro--full { display: none; }
+  body .dna-intro--short { display: inline; }
+
   /* From the kitchen: one plate at a time, with its name and price under the photo. */
   body .dish-stories__head { display: block; margin-bottom: 2rem; }
   body .dish-stories__head > p { max-width: 30ch; margin-top: .9rem; font-size: 1rem; }
@@ -6850,7 +6858,10 @@ body .hello-tile--second { display: none; }
   body .size-switch button span { display: none; }
   body .size-switch button[aria-pressed="true"] { border-bottom-color: #efc28a; background: none; color: var(--ivory); }
   body .flavour-board { padding: 0; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
-  body .flavour-board::before, body .flavour-board::after { display: none; }
+  /* A soft glow of each family's own colour replaces its tinted box. */
+  body .flavour-board { isolation: isolate; scroll-margin-top: 10.25rem; }
+  body .flavour-board::before { position: absolute; z-index: -1; inset: -6rem calc(var(--gutter) * -1) auto; height: 24rem; background: radial-gradient(85% 46% at 26% 46%, color-mix(in srgb, var(--family) 38%, transparent), color-mix(in srgb, var(--family) 20%, transparent) 42%, color-mix(in srgb, var(--family) 5%, transparent) 76%, transparent); content: ""; pointer-events: none; }
+  body .flavour-board::after, .is-menu-searching body .flavour-board::before { display: none; }
   body .flavour-board + .flavour-board { margin-top: 3rem; }
   body .flavour-board__head { gap: 1.1rem; margin-bottom: 1.2rem; overflow: visible; }
   body .flavour-board__head h3 { color: var(--ivory); font-size: clamp(1.5rem, 7.3vw, 1.85rem); }
@@ -6882,6 +6893,9 @@ body .hello-tile--second { display: none; }
   /* Desserts without a photo use the full width; they were squeezed into the photo's column. */
   body .dish--no-photo { grid-template-columns: minmax(0, 1fr); }
   body .carte-groups { row-gap: 2.8rem; }
+  /* Links land with clear space under the chapter bar. */
+  body .carte-group { scroll-margin-top: 10.25rem; }
+  body .carte-suite .carte-group:first-child { scroll-margin-top: 12.25rem; }
   .is-menu-searching body .carte-groups { row-gap: 1.1rem; }
   body .cone-strip { display: block; margin-top: 2.6rem; padding: 0; border: 0; border-radius: 0; }
   body .cone-strip ul { display: block; margin-top: .6rem; font-size: 1.08rem; }
@@ -6912,4 +6926,11 @@ body .hello-tile--second { display: none; }
   body .footer-column:last-child { display: flex; grid-column: 1 / -1; justify-content: center; gap: 2.2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 248, 237, .12); }
   body .footer-column:last-child h2 { display: none; }
   body .site-footer__base { display: flex; flex-direction: column; align-items: center; gap: .1rem; margin-top: .8rem; padding-top: 0; border: 0; text-align: center; }
+}
+@media (max-width: 40rem) and (max-height: 50rem) {
+  body .flavour-room__scoop { margin: .2rem 0 .3rem; }
+  body .flavour-room__scoop img { height: 23svh; }
+}
+@media (max-width: 40rem) and (max-height: 39rem) {
+  body .flavour-room__scoop img { height: 18svh; }
 }
