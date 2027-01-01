@@ -6814,3 +6814,81 @@ body.page-visit {
 .visit-map__wait svg { width: 1.8rem; height: 1.8rem; color: #efc28a; }
 .visit-map figcaption { position: static; grid-row: 2; padding: 0.95rem 1.3rem; border-radius: 0; background: #2b111a; -webkit-backdrop-filter: none; backdrop-filter: none; }
 @media (max-width: 56.25rem) { .visit-map { min-height: 27.5rem; } }
+
+/* Clean phone layout (January 2027): five crowded sections simplified on phones only. Everything hidden here
+   is decoration or a repeat of something still shown on the page or one tap away. Wider screens are unchanged. */
+body .hello-tile--second { display: none; }
+@media (max-width: 40rem) {
+  /* From the kitchen: one plate at a time, with its name and price under the photo. */
+  body .dish-stories__head { display: block; margin-bottom: 2rem; }
+  body .dish-stories__head > p { max-width: 30ch; margin-top: .9rem; font-size: 1rem; }
+  body .dish-stories__grid { display: flex; gap: 1.1rem; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; scroll-padding-inline: var(--gutter); scroll-snap-type: x mandatory; scrollbar-width: none; }
+  body .dish-stories__grid::-webkit-scrollbar { display: none; }
+  body .dish-story { display: block; flex: 0 0 78%; height: auto; min-height: 0; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; scroll-snap-align: start; }
+  body .dish-story::after { display: none; }
+  body .dish-story__media { position: relative; inset: auto; display: block; height: 23.5rem; overflow: hidden; border-radius: 1.4rem; }
+  body .dish-story__media img { width: 100%; height: 100%; object-fit: cover; }
+  body .dish-story:first-child .dish-story__media img { transform: scale(1.14); transform-origin: 45% 30%; }
+  body .dish-story__tag { display: none; }
+  body .dish-story__body { position: static; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1rem; padding: 1.1rem 0 0; background: none; }
+  body .dish-story__name { font-size: 1.32rem; line-height: 1.15; }
+  body .dish-story__price { color: #efc28a; font-size: 1.05rem; font-weight: 500; white-space: nowrap; }
+  body .dish-stories__actions { display: grid; justify-items: center; gap: 1rem; margin-top: 2.4rem; }
+  body .dish-stories__actions .button--ghost { min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-decoration-color: #efc28a; text-decoration-thickness: 1px; text-underline-offset: .4em; }
+  body .dish-stories__actions .button__meta { display: inline-block; padding: 0; background: none; color: #bda6a2; }
+
+  /* Our story: photo, heading, a few words, one button. */
+  body :is(.home-story__chapters, .home-story__note) { display: none; }
+  body .home-story__copy { text-align: center; }
+  body .home-story__copy h2 { margin-inline: auto; font-size: clamp(2.1rem, 10.2vw, 2.7rem); line-height: 1.05; }
+  body .home-story__copy > p:not(.eyebrow-line) { max-width: 29ch; margin: 1.3rem auto 2.1rem; text-wrap: balance; }
+  body .home-story__copy .button { margin-inline: auto; }
+
+  /* Gelato list: one line of sizes, no boxes, one colour for every family. */
+  body .size-switch { display: flex; justify-content: space-between; gap: 0; margin-bottom: 2.6rem; padding: 0; border: 0; border-bottom: 1px solid rgba(255, 248, 237, .14); border-radius: 0; background: none; }
+  body .size-switch button { flex: 0 1 auto; min-width: 44px; min-height: 44px; padding: .2rem .1rem .6rem; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; box-shadow: none; color: #c9b3af; font: 500 1.02rem/1 var(--sans); letter-spacing: 0; text-transform: none; }
+  body .size-switch button span { display: none; }
+  body .size-switch button[aria-pressed="true"] { border-bottom-color: #efc28a; background: none; color: var(--ivory); }
+  body .flavour-board { padding: 0; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  body .flavour-board::before, body .flavour-board::after { display: none; }
+  body .flavour-board + .flavour-board { margin-top: 3rem; }
+  body .flavour-board__head { gap: 1.1rem; margin-bottom: 1.2rem; overflow: visible; }
+  body .flavour-board__head h3 { color: var(--ivory); font-size: clamp(1.5rem, 7.3vw, 1.85rem); }
+  body .flavour-board__head p { color: #efc28a; font-size: .95rem; }
+  body .carte-board__art { margin: 0; transform: none; filter: none; }
+  body .flavour-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body .flavour-tier th { padding: 1.7rem 0 .5rem; border: 0; color: #efc28a; font: 400 1.05rem/1 var(--display); }
+  body .flavour :is(th, td) { padding-block: .62rem; border: 0; background: none; font-size: 1.08rem; }
+  body .flavour-table .flavour td:not(.is-ask) { color: var(--ivory); font-weight: 400; }
+  body .flavour__name { font-weight: 500; }
+  body .flavour .dish-badge { margin-left: .6rem; padding: 0; border: 0; background: none; color: #d9a5a8; font: 400 .88rem/1 var(--sans); letter-spacing: 0; text-transform: none; }
+  .is-menu-searching body .size-switch { margin-bottom: .6rem; }
+  .is-menu-searching body .flavour-board { padding: 0; }
+  .is-menu-searching body .flavour-board + .flavour-board { margin-top: .6rem; }
+  .is-menu-searching body .flavour-board__head { margin-bottom: .2rem; }
+  .is-menu-searching body .flavour-tier th { padding-top: .5rem; }
+
+  /* Plan your visit: hours and address. Calling, email and messages are under Talk to us. */
+  body .visit-info__card h2 { margin-bottom: .6rem; }
+  body .visit-rows { display: flex; flex-direction: column; border: 0; }
+  body .visit-row { display: block; padding-block: 1.5rem 0; border: 0; }
+  body .visit-row:nth-child(4) { order: -1; }
+  body .visit-row:is(:nth-child(2), :nth-child(3), :nth-child(5)), body .visit-row:first-child a { display: none; }
+  body .visit-row dt { margin: 0 0 .45rem; color: #efc28a; font: 400 1rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; }
+  body .visit-row dd { margin: 0; font-size: 1.1rem; line-height: 1.6; }
+  body .visit-row:nth-child(4) dd { font: 400 clamp(1.25rem, 6.1vw, 1.5rem)/1.3 var(--display); letter-spacing: -.01em; }
+  body .hello-tile--second { display: grid; }
+  body .hello-tile__value { font-size: clamp(1.05rem, 5.1vw, 1.25rem); }
+
+  /* Footer: links side by side instead of one long column. */
+  body .site-footer { padding-block: 4rem 1.6rem; }
+  body .site-footer__grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2.6rem 1.5rem; }
+  body .footer-brand { grid-column: 1 / -1; text-align: center; }
+  body .footer-brand img { width: 6.5rem; margin-inline: auto; }
+  body .footer-brand p, body .footer-column address span:nth-child(2) { display: none; }
+  body .footer-column h2 { margin-bottom: 1rem; }
+  body .footer-column :is(a, span) { font-size: .98rem; }
+  body .footer-column:last-child { display: flex; grid-column: 1 / -1; justify-content: center; gap: 2.2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 248, 237, .12); }
+  body .footer-column:last-child h2 { display: none; }
+  body .site-footer__base { display: flex; flex-direction: column; align-items: center; gap: .1rem; margin-top: .8rem; padding-top: 0; border: 0; text-align: center; }
+}
