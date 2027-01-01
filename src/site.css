@@ -6947,3 +6947,6 @@ body.page-home .site-header::before { position: absolute; z-index: -1; inset: 0 
 body.page-home .site-header.is-scrolled { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 body.page-home .site-header.is-scrolled::before { opacity: 1; }
 html.menu-is-open body.page-home .site-header::before { opacity: 0; }
+
+/* A closed menu leaves the page entirely (see setMenu). */
+.site-menu[hidden] { display: none; }

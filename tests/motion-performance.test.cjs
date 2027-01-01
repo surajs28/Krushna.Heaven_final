@@ -101,3 +101,21 @@ test('The film replaces the poster only after playback and honours live motion c
   assert.equal(video.getAttribute('src'), null);
   assert.equal(classes.has('is-video-ready'), false);
 });
+
+test('A film blocked by Low Power Mode starts on the first touch', () => {
+  const {video, visible, document} = setup({mobile: true});
+  let blocked = true;
+  const play = video.play;
+  video.play = function () { return blocked ? Promise.reject(new Error('NotAllowedError')) : play.call(this); };
+  visible(1);
+  assert.equal(video.paused, true);
+  blocked = false;
+  document.dispatchEvent(new Event('touchend'));
+  assert.equal(video.paused, false);
+});
+
+test('A closed menu is taken out of the page so Safari cannot leave a piece behind', () => {
+  const read = (file) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', file), 'utf8');
+  assert.match(read('src/site.ts'), /overlay\.hidden = true; \}, 700\)/);
+  assert.match(read('src/site.css'), /\.site-menu\[hidden\] \{ display: none; \}/);
+});

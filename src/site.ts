@@ -65,8 +65,21 @@ const desktop = window.matchMedia("(min-width: 56.25rem)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const menuBackground = Array.from(document.querySelectorAll<HTMLElement>("main, .site-footer, .skip-link, .site-header .brand, .site-header .primary-nav, .site-header .header-actions > :not([data-menu-trigger])"));
 
+// iPhone Safari can leave the last sliver of the closing circle on screen, so a closed menu is
+// taken out of the page completely once its closing motion has finished.
+let menuAway = 0;
+if (overlay) overlay.hidden = true;
+
 const setMenu = (open: boolean, restoreFocus = false) => {
   if (!trigger || !overlay) return;
+
+  window.clearTimeout(menuAway);
+  if (open) {
+    overlay.hidden = false;
+    void overlay.offsetWidth; // start the opening motion from the closed state
+  } else {
+    menuAway = window.setTimeout(() => { overlay.hidden = true; }, 700);
+  }
 
   root.classList.toggle("menu-is-open", open);
   trigger.setAttribute("aria-expanded", String(open));
@@ -153,7 +166,9 @@ if (hero && heroVideo) {
   // A visit to a lower section should not start downloading a film above it.
   let heroVisible = false;
   let menuOpen = false;
-  const supportsWebm = heroVideo.canPlayType('video/webm; codecs="vp9"') !== "";
+  // Apple browsers always get the MP4: older iPhones claim WebM support but cannot decode it in hardware.
+  const supportsWebm = !navigator.vendor?.startsWith("Apple")
+    && heroVideo.canPlayType('video/webm; codecs="vp9"') !== "";
   let failedWebm: string | null = null;
 
   const sourceFor = (format: "webm" | "mp4") => {
@@ -178,6 +193,15 @@ if (hero && heroVideo) {
     // Calling play directly also starts playback on browsers that only preload metadata.
     if (heroVideo.paused) void heroVideo.play().catch(() => undefined);
   };
+  // Low Power Mode blocks films from starting by themselves, but allows it after a touch.
+  // The poster stays until then, and the first tap anywhere starts the film.
+  const gestures = ["touchend", "click", "keydown"] as const;
+  const startAfterTouch = () => { if (heroVideo.paused) syncPlayback(); };
+  gestures.forEach((name) => document.addEventListener(name, startAfterTouch, { passive: true }));
+  heroVideo.addEventListener("playing", () => {
+    gestures.forEach((name) => document.removeEventListener(name, startAfterTouch));
+  }, { once: true });
+
   // A decoded poster is not proof of playback (Android battery saver may reject play).
   heroVideo.addEventListener("playing", () => {
     const reveal = () => {
