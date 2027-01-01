@@ -196,7 +196,13 @@ if (hero && heroVideo) {
   // Low Power Mode blocks films from starting by themselves, but allows it after a touch.
   // The poster stays until then, and the first tap anywhere starts the film.
   const gestures = ["touchend", "click", "keydown"] as const;
-  const startAfterTouch = () => { if (heroVideo.paused) syncPlayback(); };
+  const startAfterTouch = () => {
+    syncPlayback();
+    // Safari can report a blocked film as already playing, so ask again inside the touch itself.
+    if (!menuOpen && heroVisible && !reducedMotion.matches && !preserveData && heroVideo.getAttribute("src")) {
+      void heroVideo.play().catch(() => undefined);
+    }
+  };
   gestures.forEach((name) => document.addEventListener(name, startAfterTouch, { passive: true }));
   heroVideo.addEventListener("playing", () => {
     gestures.forEach((name) => document.removeEventListener(name, startAfterTouch));
@@ -209,6 +215,13 @@ if (hero && heroVideo) {
     };
     if ("requestVideoFrameCallback" in heroVideo) heroVideo.requestVideoFrameCallback(reveal);
     else reveal();
+    // Safari may not report frames for a film that is still invisible. Moving time is proof enough.
+    const moving = () => {
+      if (heroVideo.currentTime < 0.1) return;
+      heroVideo.removeEventListener("timeupdate", moving);
+      reveal();
+    };
+    heroVideo.addEventListener("timeupdate", moving);
   });
 
   heroVideo.addEventListener("error", () => {

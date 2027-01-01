@@ -6950,3 +6950,10 @@ html.menu-is-open body.page-home .site-header::before { opacity: 0; }
 
 /* A closed menu leaves the page entirely (see setMenu). */
 .site-menu[hidden] { display: none; }
+
+/* iPhone and iPad only. Safari sometimes fails to draw the film under part of a blended, filtered layer and
+   shows a dark square in the corner. A plain tint gives the same warmth without blending or filters. */
+@supports (-webkit-touch-callout: none) {
+  .hero__shade::after { background: linear-gradient(180deg, rgba(225, 126, 38, 0.03), transparent 60%); mix-blend-mode: normal; }
+  .hero__media img, .hero__media video { filter: none; }
+}
