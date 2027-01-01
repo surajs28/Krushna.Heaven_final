@@ -6940,3 +6940,10 @@ body .dna-carousel.is-ready .dna-card .dna-card__name { display: none; }
 @media (max-width: 40rem) and (max-height: 39rem) {
   body .flavour-room__scoop img { height: 18svh; }
 }
+
+/* iPhone Safari can leave a stale dark tile when the header's own blur switches on and off over the film.
+   The glass therefore lives on a steady layer behind the header, and only its visibility changes. */
+body.page-home .site-header::before { position: absolute; z-index: -1; inset: 0 0 -1px; border-bottom: inherit; background: rgba(27, 9, 15, 0.74); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); content: ""; opacity: 0; pointer-events: none; will-change: opacity; }
+body.page-home .site-header.is-scrolled { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.page-home .site-header.is-scrolled::before { opacity: 1; }
+html.menu-is-open body.page-home .site-header::before { opacity: 0; }
