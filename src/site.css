@@ -6868,6 +6868,27 @@ body .hello-tile--second { display: none; }
   .is-menu-searching body .flavour-board__head { margin-bottom: .2rem; }
   .is-menu-searching body .flavour-tier th { padding-top: .5rem; }
 
+  /* The rest of the menu matches the gelato list: white prices, plain labels, gold small headings, space instead of lines. */
+  body :is(.carte-chapter__no, .carte-chapter__note, .carte-suite__title, .cone-strip h3) { color: #efc28a; }
+  body .carte-suite__title::after { display: none; }
+  body .carte-group__head p { color: #efc28a; font-size: .95rem; }
+  body .dish { padding-block: .62rem; border: 0; }
+  body .dish:has(.dish__desc) { padding-block: .9rem; }
+  body .dish__leader { border-color: transparent; }
+  body :is(.dish__price, .cone-strip b) { color: var(--ivory); font-size: 1.08rem; font-weight: 400; }
+  body .dish__desc { margin-top: .4rem; font-size: .92rem; }
+  body .dish .dish-badge { padding: 0; border: 0; background: none; color: #d9a5a8; font: 400 .88rem/1 var(--sans); letter-spacing: 0; text-transform: none; }
+  body .dish--feature { padding: 0; border: 0; border-radius: 0; background: none; }
+  /* Desserts without a photo use the full width; they were squeezed into the photo's column. */
+  body .dish--no-photo { grid-template-columns: minmax(0, 1fr); }
+  body .carte-groups { row-gap: 2.8rem; }
+  .is-menu-searching body .carte-groups { row-gap: 1.1rem; }
+  body .cone-strip { display: block; margin-top: 2.6rem; padding: 0; border: 0; border-radius: 0; }
+  body .cone-strip ul { display: block; margin-top: .6rem; font-size: 1.08rem; }
+  body .cone-strip li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: .62rem; }
+  body .cone-strip li > span { font-weight: 500; }
+  body .cone-strip b { margin: 0 .35rem 0 0; }
+
   /* Plan your visit: hours and address. Calling, email and messages are under Talk to us. */
   body .visit-info__card h2 { margin-bottom: .6rem; }
   body .visit-rows { display: flex; flex-direction: column; border: 0; }
