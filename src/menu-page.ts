@@ -56,25 +56,6 @@ if (linkBar) {
   links.forEach((link) => sizes.observe(link));
 }
 
-/* ---------- The sticky bar gains a backdrop once it is pinned ---------- */
-const intro = document.querySelector<HTMLElement>(".carte-hero");
-if (nav && intro) {
-  // The intro ends where the bar starts. Watch this boundary instead of measuring
-  // the sticky element and its computed style on every frame of a long scroll.
-  let inset = -1;
-  let pin: IntersectionObserver | undefined;
-  new ResizeObserver(() => {
-    const top = parseFloat(getComputedStyle(nav).top) || 0;
-    if (inset === top) return;
-    inset = top;
-    pin?.disconnect();
-    pin = new IntersectionObserver(([entry]) => {
-      nav.classList.toggle("is-stuck", !entry.isIntersecting);
-    }, { rootMargin: `-${top + 1}px 0px 0px` });
-    pin.observe(intro);
-  }).observe(nav);
-}
-
 /* ---------- Gelato: one tap shows every flavour's price for a size ---------- */
 const boards = document.querySelector<HTMLElement>("[data-flavour-boards]");
 const sizeSwitch = boards?.querySelector<HTMLElement>("[data-size-switch]");
