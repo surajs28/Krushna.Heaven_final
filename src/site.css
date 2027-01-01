@@ -6822,6 +6822,9 @@ body.page-visit {
 /* Clean phone layout (January 2027): five crowded sections simplified on phones only. Everything hidden here
    is decoration or a repeat of something still shown on the page or one tap away. Wider screens are unchanged. */
 body .hello-tile--second { display: none; }
+/* Links to the first group of a suite, and to the cones, land clear of the chapter bar. */
+body .carte-suite .carte-group:first-child { scroll-margin-top: 12.25rem; }
+body .cone-strip { scroll-margin-top: 10.25rem; }
 body .dna-intro--short { display: none; }
 /* The caption under the carousel already names the front card, so the photo does not repeat it. */
 body .dna-carousel.is-ready .dna-card .dna-card__name { display: none; }
@@ -6899,7 +6902,6 @@ body .dna-carousel.is-ready .dna-card .dna-card__name { display: none; }
   body .carte-groups { row-gap: 2.8rem; }
   /* Links land with clear space under the chapter bar. */
   body .carte-group { scroll-margin-top: 10.25rem; }
-  body .carte-suite .carte-group:first-child { scroll-margin-top: 12.25rem; }
   .is-menu-searching body .carte-groups { row-gap: 1.1rem; }
   body .cone-strip { display: block; margin-top: 2.6rem; padding: 0; border: 0; border-radius: 0; }
   body .cone-strip ul { display: block; margin-top: .6rem; font-size: 1.08rem; }
