@@ -117,7 +117,7 @@ test('All pages link straight home and load a consistent version of the critical
   for (const {html} of pages) {
     assert.ok(html.includes('href="./"'));
     assert.doesNotMatch(html, /href="index\.html"/);
-    assert.match(html, /rel="preload" href="assets\/krushna\/fraunces\.woff2"/);
+    assert.match(html, /rel="preload" href="assets\/krushna\/fraunces-site\.woff2"/);
     assert.match(html, /site\.css\?v=[a-f0-9]{12}"/);
     assert.match(html, /site\.js\?v=[a-f0-9]{12}"/);
   }

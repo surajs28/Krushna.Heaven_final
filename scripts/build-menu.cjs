@@ -82,7 +82,7 @@ const art = (id, size = 'group') => {
   const entry = groupArt[id];
   if (!entry) return '';
   const [file, photo] = Array.isArray(entry) ? entry : [entry, false];
-  return `<img class="carte-${size}__art${photo ? ' is-photo' : ''}" src="${ART}${file}.webp" alt="" loading="lazy" decoding="async" />`;
+  return `<img class="carte-${size}__art${photo ? ' is-photo' : ''}" src="${ART}${file}${size === 'board' && file.startsWith('scoop-') ? '-280' : ''}.webp" alt="" loading="lazy" decoding="async" />`;
 };
 
 const badge = (item) => (item.badge ? `<span class="dish-badge">${esc(item.badge)}</span>` : '');

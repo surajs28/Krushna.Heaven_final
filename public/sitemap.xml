@@ -2,9 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://krushna-heaven-final.vercel.app/</loc>
-    <image:image><image:loc>https://krushna-heaven-final.vercel.app/assets/krushna/gelato.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://krushna-heaven-final.vercel.app/assets/krushna/gelato-card.webp</image:loc></image:image>
     <image:image><image:loc>https://krushna-heaven-final.vercel.app/assets/krushna/dna/woodfire-pizza.webp</image:loc></image:image>
     <image:image><image:loc>https://krushna-heaven-final.vercel.app/assets/krushna/gallery/08-signature-coffee.webp</image:loc></image:image>
+    <image:image><image:loc>https://krushna-heaven-final.vercel.app/assets/krushna/waffle-card.webp</image:loc></image:image>
     <image:image><image:loc>https://krushna-heaven-final.vercel.app/assets/krushna/dna/savoury-burger.webp</image:loc></image:image>
     <image:image><image:loc>https://krushna-heaven-final.vercel.app/assets/krushna/gallery/12-gelato-cup.webp</image:loc></image:image>
     <image:image><image:loc>https://krushna-heaven-final.vercel.app/assets/krushna/gallery/03-cafe-seating-day.webp</image:loc></image:image>
