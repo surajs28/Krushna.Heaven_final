@@ -4314,6 +4314,12 @@ body.page-menu {
   filter: drop-shadow(0 0.75rem 1rem rgba(0, 0, 0, 0.5));
 }
 
+.carte-group__art.is-photo {
+  border: 2px solid rgba(255, 248, 237, 0.7);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .carte-group__head h3 {
   margin: 0;
   font-size: clamp(1.5rem, 2.4vw, 2rem);
