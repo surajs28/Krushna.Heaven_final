@@ -57,7 +57,7 @@ const chapterArt = {
 const groupArt = {
   'chocolate-classics': 'scoop-chocolate', 'fruit-fresh': 'scoop-fruit', 'creamy-delights': 'scoop-vanilla', 'premium-indulgence': 'scoop-caramel',
   'shakes-with-softy': 'shakes', 'falooda-one-scoop-ice-cream-with-rabadi': 'falooda', 'smoothies-with-softy': 'smoothie', mastani: 'mastani', sundae: 'sundae',
-  'sourdough-pizzas': 'pizza-cutout', calzone: ['calzone', true],
+  'sourdough-pizzas': ['pizza-sourdough', true], calzone: ['calzone', true],
   'hot-classic': 'cappuccino', 'cold-classic': 'iced-coffee', 'iced-tea': 'iced-tea', 'iced-coffee': 'iced-latte', mocktails: 'mocktails',
   'signature-protein-smoothies': 'protein-smoothie', 'fresh-juices': 'juice',
   'waffle-selection': ['waffle', true], 'pancakes-mini': 'pancakes', 'stick-waffles': 'stick-waffle',
