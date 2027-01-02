@@ -2,7 +2,7 @@
   "_readme": "Guest reviews shown on the Story and Visit pages. status: \"live\" shows the reviews below; \"hidden\" leaves the section out; \"sample\" renders placeholders with visible Sample tags (preview only). Reviews are copied word for word from the café's Google listing; names are shortened to first name + last initial, and \"Google reviewer\" is used where the screenshot did not show a name. rating/count/asOf come from the Google listing; update them together. Run npm run build after editing.",
   "status": "live",
   "source": "Google",
-  "profileUrl": "https://maps.app.goo.gl/JEWK9di5hMymi1ks9",
+  "profileUrl": "https://www.google.com/maps/search/?api=1&query=Krushna%27s%20Heaven%2C%20Wanwadi%2C%20Pune&query_place_id=ChIJFyl8WgDBwjsRqj1nxPtOa54",
   "reviewsUrl": "https://www.google.com/maps/place/Krushna%27s+Heaven/data=!4m7!3m6!1s0x3bc2c1005a7c2917:0x9e6b4efbc4673daa!8m2!3d18.4974787!4d73.9004891!9m1!1b1",
   "rating": 4.6,
   "count": 109,
