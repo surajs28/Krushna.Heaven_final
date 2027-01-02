@@ -1348,9 +1348,21 @@ if (cafeHearts.length) {
       const icon = button.querySelector("svg");
       if (loved && icon && !reducedMotion.matches && event.detail !== 0) {
         pulse = icon.animate(
-          [{ transform: "scale(1)" }, { transform: "scale(1.18)", offset: .4 }, { transform: "scale(1)" }],
-          { duration: 250, easing: "cubic-bezier(0.23,1,0.32,1)" }
+          [{ transform: "scale(.7)" }, { transform: "scale(1.45)", offset: .35 }, { transform: "scale(.92)", offset: .65 }, { transform: "scale(1)" }],
+          { duration: 520, easing: "ease-out" }
         );
+        // A few small hearts float up from the button and remove themselves.
+        [[-26, -44, "#f0749d"], [-13, -62, "#efc28a"], [0, -50, "#ff80a7"], [12, -68, "#fff8ed"], [24, -46, "#efc28a"]].forEach(([x, y, colour], index) => {
+          const small = icon.cloneNode(true) as SVGElement;
+          small.setAttribute("class", "cafe-heart__float");
+          small.style.color = String(colour);
+          button.append(small);
+          const float = small.animate(
+            [{ transform: "translate(0, 0) scale(.3)", opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(${x}px, ${y}px) scale(1) rotate(${Number(x) * .8}deg)`, opacity: 0 }],
+            { duration: 950, delay: index * 50, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" }
+          );
+          float.onfinish = () => small.remove();
+        });
       }
     });
   });
