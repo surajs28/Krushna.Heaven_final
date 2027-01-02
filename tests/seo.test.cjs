@@ -106,7 +106,7 @@ test('Gallery schema and image sitemap follow visible photography and avoid dupl
     }
     if (page.file === 'gallery.html') {
       const gallery = schema(page.html)[1]['@graph'].find(node => node['@type'] === 'ImageGallery');
-      assert.equal(gallery.image.length, 15);
+      assert.equal(gallery.image.length, 14);
       assert.deepEqual(gallery.image.map(image => image.contentUrl), urls);
       assert.ok(gallery.image.every(image => image.caption && image.height > 0 && image.width > 0));
     }
