@@ -57,11 +57,11 @@ const chapterArt = {
 const groupArt = {
   'chocolate-classics': 'scoop-chocolate', 'fruit-fresh': 'scoop-fruit', 'creamy-delights': 'scoop-vanilla', 'premium-indulgence': 'scoop-caramel',
   'shakes-with-softy': 'shakes', 'falooda-one-scoop-ice-cream-with-rabadi': 'falooda', 'smoothies-with-softy': 'smoothie', mastani: 'mastani', sundae: 'sundae',
-  'sourdough-pizzas': ['pizza-real', true], calzone: ['calzone', true],
+  'sourdough-pizzas': 'pizza-cutout', calzone: ['calzone', true],
   'hot-classic': 'cappuccino', 'cold-classic': 'iced-coffee', 'iced-tea': 'iced-tea', 'iced-coffee': 'iced-latte', mocktails: 'mocktails',
   'signature-protein-smoothies': 'protein-smoothie', 'fresh-juices': 'juice',
   'waffle-selection': ['waffle', true], 'pancakes-mini': 'pancakes', 'stick-waffles': 'stick-waffle',
-  pasta: ['pasta-real', true], fries: ['fries-real', true], 'croissant-sandwich': 'croissant', burger: 'burger', nachos: ['nachos-real', true],
+  pasta: 'pasta', fries: 'fries', 'croissant-sandwich': 'croissant', burger: 'burger', nachos: 'nachos',
 };
 const familyColour = {'chocolate-classics': '#c8956c', 'fruit-fresh': '#4fb3a9', 'creamy-delights': '#f29bb6', 'premium-indulgence': '#e6c25a'};
 // Sub-chapters keep long chapters easy to scan; group ids not listed keep their data order.
